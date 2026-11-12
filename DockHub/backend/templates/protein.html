@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Protein Explorer | DockHub</title>
+
+    <!-- Molstar 3D Viewer -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/pdbe-molstar@3.12.0/build/pdbe-molstar.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/pdbe-molstar@3.12.0/build/pdbe-molstar-component.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b1422;
+            color: #f1f5f9;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 22px 6%;
+            border-bottom: 1px solid #26364b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #42d6c5;
+        }
+
+        header a {
+            color: #b8c6d8;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 45px 5%;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #91a3b8;
+            line-height: 1.6;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #34465d;
+            border-radius: 8px;
+            background: #142237;
+            color: white;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            padding: 15px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #35cabb;
+            color: #071721;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 24px;
+            align-items: start;
+            width: 100%;
+        }
+
+        .data-panel,
+        .viewer-section {
+            background: #111f32;
+            border: 1px solid #293c53;
+            border-radius: 14px;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .tag {
+            color: #42d6c5;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .protein-title {
+            color: #b9c8d9;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .detail-card {
+            padding: 17px;
+            background: #192a40;
+            border: 1px solid #30445d;
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+
+        .detail-card p {
+            color: #8da2ba;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .detail-card h3 {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .source {
+            margin-top: 22px;
+            color: #9aacc1;
+            font-size: 14px;
+        }
+
+        .source a {
+            color: #42d6c5;
+            text-decoration: none;
+        }
+
+        .viewer-section > p {
+            color: #91a3b8;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        /* Fixed-size 3D viewer */
+        #myViewer {
+            width: 100%;
+            height: 550px;
+            max-height: 550px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 9px;
+            background: #101b2b;
+        }
+
+        .message {
+            padding: 18px;
+            background: #192a40;
+            border: 1px solid #30445d;
+            border-radius: 9px;
+            color: #b9c8d9;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 850px) {
+            .result-layout {
+                grid-template-columns: 1fr;
+            }
+
+            #myViewer {
+                height: 450px;
+                max-height: 450px;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .search-box {
+                flex-direction: column;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                padding: 30px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DockHub.</div>
+    <a href="/">Home</a>
+</header>
+
+<main>
+
+    <div class="heading">
+        <h1>Protein Explorer</h1>
+        <p>Search protein structures and explore their molecular architecture in 3D.</p>
+    </div>
+
+    <form class="search-box" method="POST" action="/protein">
+        <input
+            type="text"
+            name="pdb_id"
+            placeholder="Enter PDB ID (Example: 1HSG)"
+            required
+            maxlength="4"
+        >
+        <button type="submit">Search Protein</button>
+    </form>
+
+    {% if protein %}
+
+    <div class="result-layout">
+
+        <!-- PROTEIN INFORMATION -->
+
+        <section class="data-panel">
+
+            <div class="tag">PROTEIN INFORMATION</div>
+
+            <h2>Protein Overview</h2>
+
+            <p class="protein-title">
+                {{ protein.title }}
+            </p>
+
+            <div class="detail-card">
+                <p>PROTEIN ID</p>
+                <h3>{{ protein.id }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <p>EXPERIMENTAL METHOD</p>
+                <h3>{{ protein.method }}</h3>
+            </div>
+
+            <div class="detail-card">
+                <p>RESOLUTION</p>
+                <h3>{{ protein.resolution }}</h3>
+            </div>
+
+<div class="detail-card">
+    <p>ORGANISM</p>
+    <h3>{{ protein.organism }}</h3>
+</div>
+
+<div class="detail-card">
+    <p>MOLECULAR WEIGHT</p>
+    <h3>{{ protein.molecular_weight }}</h3>
+</div>
+
+<div class="detail-card">
+    <p>AMINO ACIDS</p>
+    <h3>{{ protein.amino_acids }}</h3>
+</div>
+
+<div class="detail-card">
+    <p>CHAIN INSTANCES</p>
+    <h3>{{ protein.chains }}</h3>
+</div>
+
+
+            <div class="source">
+                Source:
+                <a href="https://www.rcsb.org/structure/{{ protein.id }}"
+                   target="_blank">
+                    View on RCSB ↗
+                </a>
+            </div>
+
+        </section>
+
+        <!-- 3D STRUCTURE -->
+
+        <section class="viewer-section">
+
+            <h2>3D Structure</h2>
+            <p>Rotate, zoom and explore the molecular structure.</p>
+
+            <div id="myViewer">
+                <div style="padding:20px;color:#b9c8d9">
+                    Loading protein structure...
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    {% endif %}
+
+</main>
+
+{% if protein %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const viewerElement = document.getElementById("myViewer");
+
+    if (!viewerElement) return;
+
+    if (typeof PDBeMolstarPlugin === "undefined") {
+        viewerElement.innerHTML =
+            "<p style='padding:20px;color:#ff9aaa'>Molstar library failed to load. Check your internet connection.</p>";
+        return;
+    }
+
+    const viewer = new PDBeMolstarPlugin();
+
+    viewer.render(viewerElement, {
+        customData: {
+            url: "https://files.rcsb.org/download/{{ protein.id }}.cif",
+            format: "cif"
+        },
+        expanded: false,
+        bgColor: {
+            r: 16,
+            g: 27,
+            b: 43
+        }
+    }).catch(function (error) {
+        console.error("Protein viewer error:", error);
+
+        viewerElement.innerHTML =
+            "<p style='padding:20px;color:#ff9aaa'>Could not load the 3D structure. Please check the PDB ID and internet connection.</p>";
+    });
+
+});
+</script>
+{% endif %}
+
+</body>
+</html>

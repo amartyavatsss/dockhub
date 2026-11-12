@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DockHub | Molecular Discovery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d18;
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* NAVBAR */
+
+header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #1e293b;
+    background: rgba(8,13,24,0.95);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #38d6c2;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #aab6c8;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38d6c2;
+}
+
+.nav-btn {
+    padding: 11px 20px;
+    background: #38d6c2;
+    color: #06121b;
+    border-radius: 7px;
+    font-weight: 650;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    padding: 110px 8% 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #087d91;
+    filter: blur(170px);
+    opacity: 0.19;
+    right: 8%;
+    top: 10%;
+}
+
+.hero-content {
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid #225b62;
+    border-radius: 30px;
+    color: #5ee4d3;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #38d6c2;
+}
+
+.hero p {
+    color: #9baabe;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 610px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+    text-decoration: none;
+    padding: 15px 24px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 650;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #38d6c2;
+    color: #07131b;
+}
+
+.primary-btn:hover {
+    background: #76eee0;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid #334155;
+    color: white;
+}
+
+.secondary-btn:hover {
+    border-color: #38d6c2;
+}
+
+/* DIVIDER */
+
+.line {
+    height: 1px;
+    background: #1e293b;
+    margin: 0 8%;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 85px 8%;
+}
+
+.section-label {
+    color: #38d6c2;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.features h2 {
+    font-size: 35px;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: #94a3b8;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg, #121d2e, #0d1726);
+    border: 1px solid #24344a;
+    padding: 28px;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #38a99f;
+}
+
+.card-icon {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 75px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 22px;
+    color: #38d6c2;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.coming {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 11px;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 75px 8%;
+    background: #0d1726;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.about p {
+    color: #94a3b8;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #64748b;
+    font-size: 13px;
+    border-top: 1px solid #1e293b;
+}
+
+@media(max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 80px 6%;
+    }
+
+    .features {
+        padding: 65px 6%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Dock<span>Hub.</span></div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/protein">Proteins</a>
+        <a href="#features">Explore</a>
+        <a href="/protein" class="nav-btn">Get Started ↗</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">
+            MOLECULAR DISCOVERY PLATFORM
+        </div>
+
+        <h1>
+            Discover the science<br>
+            behind <span>molecules.</span>
+        </h1>
+
+        <p>
+            Explore protein structures, investigate drug molecules
+            and understand molecular interactions through an
+            integrated scientific platform.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/protein" class="primary-btn">
+                Explore Proteins ↗
+            </a>
+
+            <a href="#features" class="secondary-btn">
+                Discover DockHub
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="line"></div>
+
+<section class="features" id="features">
+
+    <div class="section-label">OUR PLATFORM</div>
+
+    <h2>Explore the possibilities.</h2>
+
+    <p class="section-desc">
+        Everything you need to begin exploring molecular science.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">⌬</div>
+            <h3>Protein Explorer</h3>
+            <p>
+                Search protein structures using PDB identifiers
+                and discover their scientific information.
+            </p>
+            <a href="/protein">Explore proteins ↗</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">◈</div>
+            <h3>Drug Database</h3>
+            <p>
+                Discover chemical compounds and explore
+                their molecular properties.
+            </p>
+            <span class="coming">COMING SOON</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✧</div>
+            <h3>Molecular Docking</h3>
+            <p>
+                Investigate interactions between drug
+                compounds and target proteins.
+            </p>
+            <span class="coming">COMING SOON</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">◎</div>
+            <h3>3D Visualization</h3>
+            <p>
+                Experience molecular structures through
+                interactive three-dimensional visualization.
+            </p>
+            <span class="coming">COMING SOON</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about">
+    <h2>Science meets technology.</h2>
+
+    <p>
+        DockHub brings computational biology and modern
+        technology together to make molecular exploration
+        more accessible, interactive and intuitive.
+    </p>
+</section>
+
+<footer>
+    <div>© 2026 DockHub. Molecular Discovery Platform.</div>
+    <div>Built for scientific exploration.</div>
+</footer>
+
+</body>
+</html>
