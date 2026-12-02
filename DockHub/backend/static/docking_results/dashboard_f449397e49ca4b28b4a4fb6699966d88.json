@@ -1,0 +1,36 @@
+{
+  "report_id": "f449397e49ca4b28b4a4fb6699966d88",
+  "created_at": "2026-11-25T10:10:46.010460",
+  "candidates": [
+    {
+      "cid": 60823,
+      "name": "Atorvastatin",
+      "formula": "C33H35FN2O5",
+      "weight": "558.6",
+      "xlogp": 5,
+      "tpsa": 112,
+      "donors": 4,
+      "acceptors": 6,
+      "molecular_weight": "558.6",
+      "h_bond_donors": 4,
+      "h_bond_acceptors": 6,
+      "iupac": "(3R,5R)-7-[2-(4-fluorophenyl)-3-phenyl-4-(phenylcarbamoyl)-5-propan-2-ylpyrrol-1-yl]-3,5-dihydroxyheptanoic acid",
+      "smiles": "CC(C)C1=C(C(=C(N1CCC(CC(CC(=O)O)O)O)C2=CC=C(C=C2)F)C3=CC=CC=C3)C(=O)NC4=CC=CC=C4",
+      "checks": {
+        "Molecular weight (\u2264 500 Da)": false,
+        "XLogP (\u2264 5)": true,
+        "H-bond donors (\u2264 5)": true,
+        "H-bond acceptors (\u2264 10)": true
+      },
+      "violations": 1,
+      "available_checks": 4,
+      "assessment": "Review with caution",
+      "best_affinity": null,
+      "docking_protein": null,
+      "pdb_id": null,
+      "protein_title": null,
+      "interactions": null,
+      "rank": 1
+    }
+  ]
+}

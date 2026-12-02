@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DockHub | Drug Explorer</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #07131f;
+            color: #f2f7fa;
+            font-family: 'Inter', sans-serif;
+        }
+
+        nav {
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #38d6c2;
+        }
+
+        nav a {
+            color: #38d6c2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        .tag {
+            color: #38d6c2;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #9aabba;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        input {
+            flex: 1;
+            padding: 17px;
+            background: #102432;
+            border: 1px solid #29404e;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #38d6c2;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            background: #38d6c2;
+            color: #07131f;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #70eadb;
+        }
+
+        .error {
+            background: #351c25;
+            color: #ff9eaa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: #102432;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .panel-description {
+            color: #91a4b3;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .property {
+            padding: 22px;
+            background: #0b1c29;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .property-label {
+            color: #38d6c2;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .property-value {
+            font-size: 21px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .iupac {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .smiles {
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            color: #c3d3dd;
+        }
+
+        /* SINGLE 3D VIEWER */
+
+        #molecule-viewer {
+            width: 100%;
+            height: 450px;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #07131f;
+        }
+
+        .viewer-status {
+            color: #9aabba;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .pubchem-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #38d6c2;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #8296a5;
+            font-size: 12px;
+        }
+
+        @media(max-width: 650px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            #molecule-viewer {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Dock<span>Hub</span></div>
+    <a href="/">← Back to Home</a>
+</nav>
+
+<main class="container">
+
+    <div class="tag">MOLECULAR DISCOVERY</div>
+
+    <h1>Drug Explorer</h1>
+
+    <p class="subtitle">
+        Search chemical compounds and explore their molecular
+        properties and interactive 3D structures.
+    </p>
+
+    <form action="/drug" method="POST" class="search-box">
+        <input
+            type="text"
+            name="drug_name"
+            placeholder="Enter a compound name (e.g. Aspirin)"
+            required
+        >
+        <button type="submit">Search Compound →</button>
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if drug %}
+
+    <!-- COMPOUND INFORMATION -->
+
+    <section class="panel">
+
+        <h2>Compound Information</h2>
+
+        <p class="panel-description">
+            Chemical compound details retrieved from PubChem.
+        </p>
+
+        <div class="property-grid">
+
+            <div class="property">
+                <div class="property-label">PUBCHEM CID</div>
+                <div class="property-value">{{ drug.cid }}</div>
+            </div>
+
+            <div class="property">
+                <div class="property-label">MOLECULAR FORMULA</div>
+                <div class="property-value">{{ drug.formula }}</div>
+            </div>
+
+            <div class="property">
+                <div class="property-label">MOLECULAR WEIGHT</div>
+                <div class="property-value">{{ drug.weight }} g/mol</div>
+            </div>
+
+            <div class="property">
+                <div class="property-label">COMPOUND NAME</div>
+                <div class="property-value iupac">{{ drug.iupac }}</div>
+            </div>
+
+            <div class="property" style="grid-column: 1 / -1;">
+                <div class="property-label">CANONICAL SMILES</div>
+                <div class="property-value smiles">{{ drug.smiles }}</div>
+            </div>
+
+        </div>
+
+        <a
+            class="pubchem-link"
+            href="https://pubchem.ncbi.nlm.nih.gov/compound/{{ drug.cid }}"
+            target="_blank"
+            rel="noopener"
+        >
+            View on PubChem →
+        </a>
+
+    </section>
+
+
+    <!-- MOLECULAR PROPERTIES -->
+
+    <section class="panel">
+
+        <h2>Molecular Properties</h2>
+
+        <p class="panel-description">
+            Important chemical descriptors used in molecular
+            analysis and drug discovery.
+        </p>
+
+        <div class="property-grid">
+
+            <div class="property">
+                <div class="property-label">XLOGP</div>
+                <div class="property-value">{{ drug.xlogp }}</div>
+            </div>
+
+            <div class="property">
+                <div class="property-label">TPSA (Å²)</div>
+                <div class="property-value">{{ drug.tpsa }}</div>
+            </div>
+
+            <div class="property">
+                <div class="property-label">H-BOND DONORS</div>
+                <div class="property-value">{{ drug.donors }}</div>
+            </div>
+
+            <div class="property">
+                <div class="property-label">H-BOND ACCEPTORS</div>
+                <div class="property-value">{{ drug.acceptors }}</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ONLY ONE 3D MOLECULAR VIEWER -->
+
+    <section class="panel">
+
+        <h2>3D Molecular Structure</h2>
+
+        <p class="panel-description">
+            Interactive 3D visualization of {{ drug.name }}.
+            Drag to rotate and scroll to zoom.
+        </p>
+
+        <div id="molecule-viewer"></div>
+
+        <p id="viewer-status" class="viewer-status">
+            Loading molecular structure...
+        </p>
+
+    </section>
+
+    <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const element =
+                document.getElementById("molecule-viewer");
+
+            const status =
+                document.getElementById("viewer-status");
+
+            if (typeof $3Dmol === "undefined") {
+                status.textContent =
+                    "3D viewer library could not be loaded.";
+                return;
+            }
+
+            const cid = {{ drug.cid | tojson }};
+
+            const viewer = $3Dmol.createViewer(element, {
+                backgroundColor: "#07131f"
+            });
+
+            const url =
+                "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/"
+                + cid
+                + "/record/SDF?record_type=3d";
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("3D structure unavailable");
+                    }
+                    return response.text();
+                })
+                .then(sdf => {
+
+                    viewer.addModel(sdf, "sdf");
+
+                    viewer.setStyle({}, {
+                        stick: { radius: 0.18 },
+                        sphere: { scale: 0.25 }
+                    });
+
+                    viewer.zoomTo();
+                    viewer.render();
+
+                    status.textContent =
+                        "3D structure loaded successfully. Drag to rotate and scroll to zoom.";
+                })
+                .catch(error => {
+
+                    console.error(error);
+
+                    status.textContent =
+                        "3D structure is unavailable for this compound.";
+                });
+
+        });
+    </script>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    © 2026 DockHub | Explore. Discover. Understand.
+</footer>
+
+</body>
+</html>

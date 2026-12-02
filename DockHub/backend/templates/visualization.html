@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DockHub | 3D Visualization</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+
+<style>
+:root {
+    --bg: #07131f;
+    --panel: #0e202d;
+    --accent: #38d6c2;
+    --text: #f2f7fa;
+    --muted: #91a4b3;
+    --border: rgba(255,255,255,.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+nav {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+main {
+    width: 92%;
+    max-width: 1450px;
+    margin: 38px auto 70px;
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(30px,4vw,43px);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+.panel {
+    background: linear-gradient(145deg,#102432,#0b1b28);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.sub {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 19px;
+}
+
+.search-row {
+    display: flex;
+    gap: 12px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+    background: #071722;
+    border: 1px solid rgba(255,255,255,.13);
+    padding: 14px;
+    border-radius: 8px;
+    color: white;
+    font: 13px Inter;
+    outline: none;
+}
+
+.search-row input:focus {
+    border-color: var(--accent);
+}
+
+button, select {
+    font-family: Inter, sans-serif;
+}
+
+.primary-btn {
+    border: none;
+    background: var(--accent);
+    color: #07131f;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #72eadc;
+}
+
+.error {
+    background: rgba(255,91,91,.1);
+    border: 1px solid rgba(255,91,91,.3);
+    color: #ffaaaa;
+    border-radius: 9px;
+    padding: 14px;
+    font-size: 12px;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 250px minmax(0,1fr) 250px;
+    gap: 17px;
+    align-items: start;
+}
+
+.sidebar {
+    background: linear-gradient(145deg,#102432,#0b1b28);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.sidebar h3 {
+    font-size: 13px;
+    margin-bottom: 19px;
+}
+
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group label {
+    display: block;
+    color: #c4d0d8;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    letter-spacing: .4px;
+}
+
+.control-group select {
+    width: 100%;
+    padding: 11px;
+    background: #071722;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 11px;
+    outline: none;
+}
+
+.control-group select:focus {
+    border-color: var(--accent);
+}
+
+.control-btn {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #102432;
+    color: #c4d0d8;
+    padding: 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.control-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.viewer-container {
+    background: #030912;
+    border: 1px solid rgba(100,160,190,.17);
+    border-radius: 13px;
+    overflow: hidden;
+    min-width: 0;
+    box-shadow: 0 12px 45px rgba(0,0,0,.2);
+}
+
+.viewer-top {
+    padding: 15px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #07131f;
+}
+
+.viewer-top span {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.viewer-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.viewer-actions button {
+    background: #102432;
+    border: 1px solid var(--border);
+    color: #d0dce3;
+    padding: 8px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.viewer-actions button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+#viewer {
+    width: 100%;
+    height: 650px;
+    position: relative;
+    background:
+        radial-gradient(ellipse at center, #101c2b 0%, #050d18 65%, #02060d 100%);
+}
+
+.viewer-bottom {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #07131f;
+}
+
+.viewer-bottom span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.info-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.info-item strong {
+    font-size: 13px;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+.protein-title {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #d9e5eb;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(56,214,194,.1);
+    color: var(--accent);
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    margin-bottom: 13px;
+}
+
+.notice {
+    color: #8194a3;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.empty {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #657b8b;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+}
+
+footer span {
+    color: var(--accent);
+}
+
+.viewer-container:fullscreen {
+    background: #030912;
+    border-radius: 0;
+}
+
+.viewer-container:fullscreen #viewer {
+    height: calc(100vh - 100px);
+}
+
+@media(max-width:1100px) {
+    .workspace {
+        grid-template-columns: 220px minmax(0,1fr);
+    }
+
+    .right-sidebar {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    main {
+        width: 94%;
+        margin-top: 28px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .right-sidebar {
+        grid-column: auto;
+    }
+
+    #viewer {
+        height: 430px;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Dock<span>Hub</span></div>
+    <a href="/">← Back to Dashboard</a>
+</nav>
+
+<main>
+
+<div class="heading">
+    <div class="eyebrow">MOLECULAR STRUCTURE EXPLORER</div>
+    <h1>3D Visualization</h1>
+    <p>
+        Explore molecular structures in an interactive three-dimensional
+        environment. Inspect protein chains, change rendering styles
+        and understand molecular architecture.
+    </p>
+</div>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<section class="panel">
+    <h2>Search Protein Structure</h2>
+    <p class="sub">
+        Enter a four-character PDB ID to retrieve its molecular structure
+        from the RCSB Protein Data Bank.
+    </p>
+
+    <form method="POST" action="/visualization" class="search-row">
+        <input
+            type="text"
+            name="pdb_id"
+            placeholder="Enter PDB ID (e.g. 1HSG)"
+            maxlength="4"
+            pattern="[A-Za-z0-9]{4}"
+            value="{{ protein.id if protein else request.form.get('pdb_id','') }}"
+            required
+        >
+        <button class="primary-btn" type="submit">
+            Load Structure →
+        </button>
+    </form>
+</section>
+
+{% if protein %}
+
+<div class="workspace">
+
+<aside class="sidebar">
+    <h3>Visualization Controls</h3>
+
+    <div class="control-group">
+        <label>REPRESENTATION STYLE</label>
+        <select id="styleSelect">
+            <option value="cartoon">Cartoon</option>
+            <option value="stick">Stick</option>
+            <option value="sphere">Sphere</option>
+            <option value="line">Line</option>
+            <option value="cross">Cross</option>
+            <option value="surface">Surface</option>
+        </select>
+    </div>
+
+    <div class="control-group">
+        <label>COLOR SCHEME</label>
+        <select id="colorSelect">
+            <option value="chain">Multicolor Chains</option>
+            <option value="ss">Secondary Structure</option>
+            <option value="spectrum" selected>Rainbow Spectrum</option>
+            <option value="element">Element Colors</option>
+        </select>
+    </div>
+
+    <div class="control-group">
+        <label>PROTEIN CHAIN</label>
+        <select id="chainSelect">
+            <option value="all">All Chains</option>
+        </select>
+    </div>
+
+    <div class="control-group">
+        <label>DISPLAY OPTIONS</label>
+        <button type="button" class="control-btn" id="waterToggle">
+            Hide Water
+        </button>
+        <button type="button" class="control-btn" id="ligandToggle">
+            Hide Non-Protein Atoms
+        </button>
+        <button type="button" class="control-btn" id="labelsToggle">
+            Toggle Chain Labels
+        </button>
+    </div>
+
+    <div class="control-group">
+        <label>VIEW CONTROLS</label>
+        <button type="button" class="control-btn" id="resetButton">
+            Reset Camera
+        </button>
+        <button type="button" class="control-btn" id="centerButton">
+            Center Structure
+        </button>
+        <button type="button" class="control-btn" id="fullscreenButton">
+            Fullscreen Viewer
+        </button>
+    </div>
+
+    <div class="notice">
+        Drag to rotate the molecule. Scroll to zoom in and out.
+    </div>
+</aside>
+
+<section class="viewer-container" id="viewerContainer">
+
+    <div class="viewer-top">
+        <span>INTERACTIVE MOLECULAR VIEWER</span>
+        <div class="viewer-actions">
+            <button type="button" id="zoomIn">Zoom +</button>
+            <button type="button" id="zoomOut">Zoom −</button>
+        </div>
+    </div>
+
+    <div id="viewer"></div>
+
+    <div class="viewer-bottom">
+        <span>Drag to rotate · Scroll to zoom</span>
+        <span id="viewerStatus">Initializing viewer...</span>
+    </div>
+</section>
+
+<aside class="sidebar right-sidebar">
+    <h3>Structure Information</h3>
+
+    <div class="badge">PDB STRUCTURE</div>
+
+    <div class="protein-title">{{ protein.title }}</div>
+
+    <div class="info-item">
+        <span>PDB IDENTIFIER</span>
+        <strong>{{ protein.id }}</strong>
+    </div>
+
+    <div class="info-item">
+        <span>PROTEIN CHAINS</span>
+        <strong>{{ protein.chains }}</strong>
+    </div>
+
+    <div class="info-item">
+        <span>AMINO ACID RESIDUES</span>
+        <strong>{{ protein.residues }}</strong>
+    </div>
+
+    <div class="info-item">
+        <span>PROTEIN ATOMS</span>
+        <strong>{{ protein.atoms }}</strong>
+    </div>
+
+    <div class="info-item">
+        <span>EXPERIMENTAL METHOD</span>
+        <strong>{{ protein.method }}</strong>
+    </div>
+
+    <div class="info-item">
+        <span>RESOLUTION</span>
+        <strong>{{ protein.resolution }}</strong>
+    </div>
+
+    <div class="notice">
+        Structure information retrieved from the RCSB Protein Data Bank.
+    </div>
+</aside>
+
+</div>
+
+{% else %}
+
+<section class="panel">
+    <div style="text-align:center;padding:65px 15px">
+        <div style="font-size:48px;margin-bottom:20px">🧬</div>
+        <h2>Ready to explore?</h2>
+        <p class="sub" style="margin:12px auto 0;max-width:450px">
+            Search a protein using its PDB identifier.
+            Your interactive 3D molecular structure will appear here.
+        </p>
+    </div>
+</section>
+
+{% endif %}
+
+<a href="/" style="display:inline-block;color:#38d6c2;text-decoration:none;font-size:12px;margin-top:20px">
+    ← Return to DockHub
+</a>
+
+</main>
+
+<footer>
+    © 2026 <span>DockHub</span> · Molecular Discovery Platform
+</footer>
+
+{% if protein %}
+<script>
+(function() {
+
+    const viewerElement = document.getElementById("viewer");
+    const viewerContainer = document.getElementById("viewerContainer");
+    const status = document.getElementById("viewerStatus");
+
+    const styleSelect = document.getElementById("styleSelect");
+    const colorSelect = document.getElementById("colorSelect");
+    const chainSelect = document.getElementById("chainSelect");
+
+    if (!window.$3Dmol) {
+        status.textContent = "3Dmol library failed to load";
+        return;
+    }
+
+    const viewer = $3Dmol.createViewer(viewerElement, {
+        backgroundColor: "#030912",
+        antialias: true
+    });
+
+    let model = null;
+    let chains = [];
+
+    // Water is visible by default to match the reference appearance.
+    let showWater = true;
+    let showOther = true;
+    let showLabels = false;
+
+    function getSelection() {
+        const chain = chainSelect.value;
+        return chain === "all" ? {} : {chain: chain};
+    }
+
+    function getColorStyle(style) {
+
+        const selectedColor = colorSelect.value;
+
+        // Spectrum is a special cartoon colour mode in 3Dmol.
+        if (style === "cartoon") {
+
+            if (selectedColor === "spectrum") {
+                return {
+                    cartoon: {
+                        color: "spectrum",
+                        opacity: 1,
+                        thickness: 0.55
+                    }
+                };
+            }
+
+            if (selectedColor === "chain") {
+                return {
+                    cartoon: {
+                        colorscheme: "chain",
+                        opacity: 1,
+                        thickness: 0.55
+                    }
+                };
+            }
+
+            if (selectedColor === "ss") {
+                return {
+                    cartoon: {
+                        colorscheme: "ssJmol",
+                        opacity: 1,
+                        thickness: 0.55
+                    }
+                };
+            }
+
+            return {
+                cartoon: {
+                    colorscheme: "default",
+                    opacity: 1,
+                    thickness: 0.55
+                }
+            };
+        }
+
+        // Other representations use atom colour schemes.
+        let scheme = "Jmol";
+
+        if (selectedColor === "chain") {
+            scheme = "chain";
+        } else if (selectedColor === "ss") {
+            scheme = "ssJmol";
+        }
+
+        if (style === "stick") {
+            return {
+                stick: {
+                    colorscheme: scheme,
+                    radius: 0.18
+                }
+            };
+        }
+
+        if (style === "sphere") {
+            return {
+                sphere: {
+                    colorscheme: scheme,
+                    scale: 0.85
+                }
+            };
+        }
+
+        if (style === "line") {
+            return {
+                line: {
+                    colorscheme: scheme
+                }
+            };
+        }
+
+        if (style === "cross") {
+            return {
+                cross: {
+                    colorscheme: scheme,
+                    radius: 0.35
+                }
+            };
+        }
+
+        return {
+            cartoon: {
+                color: "spectrum",
+                opacity: 1,
+                thickness: 0.55
+            }
+        };
+    }
+
+    function renderStructure() {
+
+        if (!model) return;
+
+        try {
+
+            viewer.removeAllSurfaces();
+
+            if (typeof viewer.removeAllLabels === "function") {
+                viewer.removeAllLabels();
+            }
+
+            const selection = getSelection();
+            const style = styleSelect.value;
+
+            // Clear previous styles before applying the new representation.
+            model.setStyle({}, {});
+
+            const proteinSelection = {
+                ...selection,
+                hetflag: false
+            };
+
+            if (style === "surface") {
+
+                let surfaceScheme = "default";
+
+                if (colorSelect.value === "chain") {
+                    surfaceScheme = "chain";
+                } else if (colorSelect.value === "ss") {
+                    surfaceScheme = "ssJmol";
+                }
+
+                viewer.addSurface(
+                    $3Dmol.SurfaceType.VDW,
+                    {
+                        opacity: 0.88,
+                        colorscheme: surfaceScheme
+                    },
+                    proteinSelection
+                );
+
+                // Keep a subtle rainbow ribbon visible over the surface
+                // when Rainbow Spectrum is selected.
+                if (colorSelect.value === "spectrum") {
+                    model.setStyle(
+                        proteinSelection,
+                        {
+                            cartoon: {
+                                color: "spectrum",
+                                opacity: 0.95,
+                                thickness: 0.35
+                            }
+                        }
+                    );
+                }
+
+            } else {
+
+                model.setStyle(
+                    proteinSelection,
+                    getColorStyle(style)
+                );
+            }
+
+            // Ligands and other non-water hetero atoms.
+            if (showOther) {
+
+                model.setStyle(
+                    {
+                        ...selection,
+                        hetflag: true,
+                        not: {
+                            resn: ["HOH", "WAT", "DOD"]
+                        }
+                    },
+                    {
+                        stick: {
+                            color: "#ff982e",
+                            radius: 0.22
+                        },
+                        sphere: {
+                            color: "#ffad42",
+                            scale: 0.22
+                        }
+                    }
+                );
+            }
+
+            // Small blue water molecules.
+            if (showWater) {
+
+                model.setStyle(
+                    {
+                        ...selection,
+                        resn: ["HOH", "WAT", "DOD"]
+                    },
+                    {
+                        sphere: {
+                            color: "#27aaff",
+                            scale: 0.32
+                        }
+                    }
+                );
+            }
+
+            // Chain labels.
+            if (showLabels) {
+
+                const selectedChains =
+                    chainSelect.value === "all"
+                        ? chains
+                        : [chainSelect.value];
+
+                selectedChains.forEach(function(chain) {
+
+                    const atoms = model.selectedAtoms({
+                        chain: chain,
+                        atom: "CA"
+                    });
+
+                    if (atoms.length) {
+
+                        const atom = atoms[0];
+
+                        viewer.addLabel("Chain " + chain, {
+                            position: {
+                                x: atom.x,
+                                y: atom.y,
+                                z: atom.z
+                            },
+                            backgroundColor: "#102432",
+                            fontColor: "#38d6c2",
+                            fontSize: 12,
+                            borderThickness: 0
+                        });
+                    }
+                });
+            }
+
+            viewer.render();
+
+            status.textContent = "Structure rendered successfully";
+
+        } catch (error) {
+
+            console.error("Rendering error:", error);
+            status.textContent = "Rendering error: " + error.message;
+        }
+    }
+
+    async function loadStructure() {
+
+        try {
+
+            status.textContent = "Downloading PDB structure...";
+
+            const response = await fetch(
+                {{ protein.structure_url|tojson }}
+            );
+
+            if (!response.ok) {
+                throw new Error("PDB server returned HTTP " + response.status);
+            }
+
+            const pdbText = await response.text();
+
+            if (!pdbText || !pdbText.includes("ATOM")) {
+                throw new Error("Downloaded file does not contain PDB atom records.");
+            }
+
+            status.textContent = "Parsing molecular structure...";
+
+            const lines = pdbText.split(/\r?\n/);
+            const chainSet = new Set();
+
+            lines.forEach(function(line) {
+
+                if (line.startsWith("ATOM  ")) {
+                    chainSet.add(
+                        line.substring(21,22).trim() || "-"
+                    );
+                }
+            });
+
+            chains = Array.from(chainSet).sort();
+
+            chains.forEach(function(chain) {
+
+                const option = document.createElement("option");
+
+                option.value = chain;
+                option.textContent =
+                    chain === "-" ? "Chain -" : "Chain " + chain;
+
+                chainSelect.appendChild(option);
+            });
+
+            model = viewer.addModel(pdbText, "pdb");
+
+            const atoms = model.selectedAtoms({});
+
+            if (!atoms.length) {
+                throw new Error("3Dmol.js could not parse atoms from the PDB file.");
+            }
+
+            viewer.resize();
+
+            renderStructure();
+
+            // Frame the full molecule after loading.
+            viewer.zoomTo();
+            viewer.render();
+
+            status.textContent =
+                "Loaded " + atoms.length + " atoms successfully";
+
+        } catch (error) {
+
+            console.error("Structure loading error:", error);
+
+            status.textContent = error.message;
+
+            viewerElement.innerHTML =
+                "<div class='empty'>Unable to display this structure.<br>" +
+                error.message + "</div>";
+        }
+    }
+
+    styleSelect.addEventListener("change", renderStructure);
+    colorSelect.addEventListener("change", renderStructure);
+    chainSelect.addEventListener("change", renderStructure);
+
+    document.getElementById("waterToggle")
+        .addEventListener("click", function() {
+
+            showWater = !showWater;
+
+            this.textContent = showWater
+                ? "Hide Water"
+                : "Show Water";
+
+            renderStructure();
+        });
+
+    document.getElementById("ligandToggle")
+        .addEventListener("click", function() {
+
+            showOther = !showOther;
+
+            this.textContent = showOther
+                ? "Hide Non-Protein Atoms"
+                : "Show Non-Protein Atoms";
+
+            renderStructure();
+        });
+
+    document.getElementById("labelsToggle")
+        .addEventListener("click", function() {
+
+            showLabels = !showLabels;
+
+            this.textContent = showLabels
+                ? "Hide Chain Labels"
+                : "Toggle Chain Labels";
+
+            renderStructure();
+        });
+
+    document.getElementById("resetButton")
+        .addEventListener("click", function() {
+
+            viewer.zoomTo();
+            viewer.render();
+        });
+
+    document.getElementById("centerButton")
+        .addEventListener("click", function() {
+
+            viewer.zoomTo(getSelection());
+            viewer.render();
+        });
+
+    document.getElementById("zoomIn")
+        .addEventListener("click", function() {
+
+            viewer.zoom(1.3);
+            viewer.render();
+        });
+
+    document.getElementById("zoomOut")
+        .addEventListener("click", function() {
+
+            viewer.zoom(0.77);
+            viewer.render();
+        });
+
+    document.getElementById("fullscreenButton")
+        .addEventListener("click", function() {
+
+            if (!document.fullscreenElement) {
+
+                viewerContainer.requestFullscreen().catch(function(error) {
+                    console.error("Fullscreen error:", error);
+                });
+
+            } else {
+
+                document.exitFullscreen();
+            }
+        });
+
+    document.addEventListener("fullscreenchange", function() {
+
+        viewer.resize();
+        viewer.render();
+    });
+
+    window.addEventListener("resize", function() {
+
+        viewer.resize();
+        viewer.render();
+    });
+
+    loadStructure();
+
+})();
+</script>
+{% endif %}
+
+</body>
+</html>

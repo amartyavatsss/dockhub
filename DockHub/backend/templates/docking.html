@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DockHub | Molecular Docking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+
+<style>
+:root {
+    --bg: #07131f;
+    --panel: #0e202d;
+    --panel2: #0a1a26;
+    --accent: #38d6c2;
+    --text: #f2f7fa;
+    --muted: #91a4b3;
+    --border: rgba(255,255,255,.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+nav {
+    height: 78px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7,19,31,.95);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+main {
+    width: min(1200px, 90%);
+    margin: 55px auto 80px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 13px;
+}
+
+h1 {
+    font-size: clamp(34px,5vw,49px);
+    letter-spacing: -2px;
+    margin-bottom: 13px;
+}
+
+h2 {
+    font-size: 18px;
+    letter-spacing: -.4px;
+}
+
+.intro {
+    color: var(--muted);
+    max-width: 750px;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.panel {
+    background: linear-gradient(145deg,#102432,#0b1b28);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 27px;
+    margin-bottom: 22px;
+}
+
+.sub {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 9px 0 23px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: #c4d0d8;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.field input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    background: #071722;
+    border: 1px solid rgba(255,255,255,.13);
+    color: white;
+    font: 13px Inter;
+    outline: none;
+    transition: .2s;
+}
+
+.field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56,214,194,.08);
+}
+
+.hint {
+    color: #8194a3;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.submit {
+    margin-top: 23px;
+    background: var(--accent);
+    color: #07131f;
+    padding: 14px 23px;
+    border: 0;
+    border-radius: 8px;
+    font: 700 13px Inter;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit:hover {
+    background: #6be9db;
+    transform: translateY(-2px);
+}
+
+.pdf-button {
+    display: inline-block;
+    background: var(--accent);
+    color: #07131f;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font: 700 12px Inter;
+    text-decoration: none;
+    transition: .2s;
+    text-align: center;
+}
+
+.pdf-button:hover {
+    background: #6be9db;
+    transform: translateY(-2px);
+}
+
+.error {
+    background: rgba(255,91,91,.1);
+    border: 1px solid rgba(255,91,91,.35);
+    color: #ffaaaa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.result-title h2 {
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.score-card {
+    background: rgba(56,214,194,.08);
+    border: 1px solid rgba(56,214,194,.23);
+    border-radius: 12px;
+    padding: 16px 23px;
+    min-width: 180px;
+}
+
+.score-label {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 7px;
+    letter-spacing: 1px;
+}
+
+.score {
+    color: var(--accent);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.score small {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.status {
+    display: inline-block;
+    color: var(--accent);
+    background: rgba(56,214,194,.1);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 15px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.viewer-panel {
+    background: #06111b;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.viewer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.viewer-toolbar span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.viewer-controls {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.viewer-controls button {
+    border: 1px solid var(--border);
+    background: #102432;
+    color: #c4d0d8;
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.viewer-controls button:hover,
+.viewer-controls button.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(56,214,194,.08);
+}
+
+.viewer {
+    height: 520px;
+    min-height: 520px;
+    width: 100%;
+    position: relative;
+    display: block;
+}
+
+.viewer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 16px;
+    border-top: 1px solid var(--border);
+}
+
+.legend {
+    display: flex;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+.legend span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.dot {
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.viewer-footer small {
+    color: #8194a3;
+    font-size: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.info-card {
+    background: #071722;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.info-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 9px;
+}
+
+.info-card strong {
+    font-size: 17px;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+.method-box {
+    background: rgba(56,214,194,.055);
+    border: 1px solid rgba(56,214,194,.17);
+    padding: 17px;
+    border-radius: 10px;
+    margin-top: 19px;
+}
+
+.method-box h3 {
+    color: var(--accent);
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.method-box p {
+    color: #a9bac8;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 12px;
+    min-width: 300px;
+}
+
+th,td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+td {
+    color: #e4edf2;
+}
+
+td:last-child {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.notice {
+    color: #8194a3;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 22px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 7%;
+    text-align: center;
+    color: #657b8b;
+    font-size: 10px;
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 0 5%;
+        height: 68px;
+    }
+
+    main {
+        width: 92%;
+        margin-top: 35px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .viewer {
+        height: 380px;
+        min-height: 380px;
+    }
+
+    .result-header {
+        align-items: flex-start;
+    }
+}
+
+@media(max-width:420px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .viewer {
+        height: 320px;
+        min-height: 320px;
+    }
+
+    .score-card {
+        width: 100%;
+    }
+
+    .pdf-button {
+        width: 100%;
+    }
+}
+
+#viewerPanel:fullscreen {
+    width: 100%;
+    height: 100%;
+    background: #06111b;
+    border-radius: 0;
+    overflow: auto;
+}
+
+#viewerPanel:fullscreen .viewer {
+    height: calc(100vh - 112px);
+    min-height: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Dock<span>Hub</span></div>
+    <a href="/">← Back to Home</a>
+</nav>
+
+<main>
+
+<div class="eyebrow">STRUCTURE-BASED DRUG DISCOVERY</div>
+<h1>Molecular Docking</h1>
+
+<p class="intro">
+Explore protein–ligand binding interactions through computational
+molecular docking. Configure your study, detect binding sites and
+visualize predicted molecular complexes using AutoDock Vina.
+</p>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<section class="panel">
+
+<h2>Configure docking study</h2>
+
+<p class="sub">
+Enter a protein structure ID and a compound name or PubChem CID.
+DockHub automatically identifies the search region and prepares
+the docking calculation.
+</p>
+
+<form method="POST" action="/docking">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="pdb_id">PROTEIN PDB ID</label>
+<input
+id="pdb_id"
+name="pdb_id"
+placeholder="e.g. 1HSG"
+maxlength="4"
+required
+value="{{ request.form.get('pdb_id','') }}">
+<p class="hint">
+Find structures at
+<a href="https://www.rcsb.org/" target="_blank"
+style="color:#38d6c2">RCSB Protein Data Bank</a>.
+</p>
+</div>
+
+<div class="field">
+<label for="compound">DRUG / COMPOUND</label>
+<input
+id="compound"
+name="compound"
+placeholder="e.g. aspirin or 2244"
+required
+value="{{ request.form.get('compound','') }}">
+<p class="hint">
+Enter a compound name or PubChem compound ID.
+</p>
+</div>
+
+</div>
+
+<div class="method-box">
+<h3>Automatic binding-site detection</h3>
+<p>
+DockHub checks for a co-crystallized ligand and uses its
+coordinates to define the search region. If unavailable,
+the application attempts whole-protein blind docking,
+subject to supported search-box dimensions.
+</p>
+</div>
+
+<button class="submit" type="submit" id="dockButton">
+Start Molecular Docking →
+</button>
+
+</form>
+</section>
+
+{% if result %}
+
+<section class="panel">
+
+<div class="result-header">
+
+<div class="result-title">
+<div class="status">● DOCKING COMPLETED</div>
+<h2>{{ result.compound }} · {{ result.pdb_id }}</h2>
+<div class="meta">
+{{ result.protein_title }}<br>
+PubChem CID: {{ result.cid }}<br>
+Docking engine: AutoDock Vina
+</div>
+</div>
+
+<div class="score-card">
+<div class="score-label">BEST BINDING AFFINITY</div>
+<div class="score">
+{{ "%.3f"|format(result.best_affinity) }}
+<small>kcal/mol</small>
+</div>
+</div>
+
+<a
+    href="/docking/report/{{ result.job_id }}"
+    class="pdf-button"
+>
+    ↓ Download PDF Report
+</a>
+
+</div>
+
+<p class="sub">
+Best-ranked predicted binding affinity (Mode 1).
+More negative values indicate more favourable predicted
+binding according to the Vina scoring function.
+</p>
+
+<div class="section-heading">
+<div>
+<h2>Binding Site Analysis</h2>
+<p>Automatically detected docking search region</p>
+</div>
+</div>
+
+<div class="method-box">
+<h3>Detection Method</h3>
+<p>
+<strong style="color:#f2f7fa">
+{{ result.pocket.method }}
+</strong><br>
+{{ result.pocket.description }}
+</p>
+
+{% if result.pocket.method == "Co-crystallized ligand" %}
+<p style="margin-top:9px">
+Reference ligand: {{ result.pocket.ligand_name }}<br>
+Chain: {{ result.pocket.chain }}<br>
+Residue: {{ result.pocket.residue_number }}<br>
+Heavy atoms: {{ result.pocket.atom_count }}
+</p>
+{% endif %}
+</div>
+
+<div class="section-heading">
+<div>
+<h2>Docking Coordinates</h2>
+<p>Search-box centre and dimensions</p>
+</div>
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+<span>CENTRE X</span>
+<strong>{{ "%.3f"|format(result.box.center_x) }} Å</strong>
+</div>
+
+<div class="info-card">
+<span>CENTRE Y</span>
+<strong>{{ "%.3f"|format(result.box.center_y) }} Å</strong>
+</div>
+
+<div class="info-card">
+<span>CENTRE Z</span>
+<strong>{{ "%.3f"|format(result.box.center_z) }} Å</strong>
+</div>
+
+<div class="info-card">
+<span>BOX SIZE X</span>
+<strong>{{ "%.1f"|format(result.box.size_x) }} Å</strong>
+</div>
+
+<div class="info-card">
+<span>BOX SIZE Y</span>
+<strong>{{ "%.1f"|format(result.box.size_y) }} Å</strong>
+</div>
+
+<div class="info-card">
+<span>BOX SIZE Z</span>
+<strong>{{ "%.1f"|format(result.box.size_z) }} Å</strong>
+</div>
+
+</div>
+
+<div class="section-heading">
+<div>
+<h2>3D Protein–Ligand Complex</h2>
+<p>Interactive molecular structure visualization</p>
+</div>
+</div>
+
+<div class="viewer-panel" id="viewerPanel">
+
+<div class="viewer-toolbar">
+
+<span>MOLECULAR VIEWER · 3D</span>
+
+<div class="viewer-controls">
+
+<button type="button" id="proteinToggle" class="active">
+Protein
+</button>
+
+<button type="button" id="ligandToggle" class="active">
+Ligand
+</button>
+
+<button type="button" id="resetView">
+Reset View
+</button>
+
+<button type="button" id="fullscreen">
+Fullscreen
+</button>
+
+</div>
+</div>
+
+<div id="protein-viewer" class="viewer"></div>
+
+<div class="viewer-footer">
+
+<div class="legend">
+<span>
+<i class="dot" style="background:#8296a7"></i>
+Protein
+</span>
+
+<span>
+<i class="dot" style="background:#38d6c2"></i>
+Docked Ligand
+</span>
+</div>
+
+<small>Drag to rotate · Scroll to zoom</small>
+
+</div>
+</div>
+
+<div class="section-heading">
+<div>
+<h2>Docking Pose Results</h2>
+<p>Ranked conformations generated by AutoDock Vina</p>
+</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>MODE</th>
+<th>BINDING AFFINITY</th>
+</tr>
+</thead>
+
+<tbody>
+{% for pose in result.affinities %}
+<tr>
+<td>Mode {{ pose.mode }}</td>
+<td>{{ "%.3f"|format(pose.affinity) }} kcal/mol</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<p class="notice">
+Scientific note: Docking scores are computational predictions
+and are not experimentally measured binding affinities.
+The predicted results depend on protein preparation,
+ligand protonation, search-space selection and the scoring
+function. Blind docking does not guarantee identification
+of the biologically relevant binding pocket.
+</p>
+
+</section>
+
+<script>
+(function () {
+    const viewerElement = document.getElementById("protein-viewer");
+    const viewerPanel = document.getElementById("viewerPanel");
+
+    if (!viewerElement || !window.$3Dmol) {
+        if (viewerElement) {
+            viewerElement.innerHTML =
+                "<p style='padding:25px;color:#a9bac8'>" +
+                "3D viewer library could not be loaded.</p>";
+        }
+        return;
+    }
+
+    let viewer = null;
+    let proteinModel = null;
+    let ligandModel = null;
+    let proteinVisible = true;
+    let ligandVisible = true;
+    let structuresLoaded = false;
+
+    function createViewer() {
+        viewer = $3Dmol.createViewer(viewerElement, {
+            backgroundColor: "#06111b",
+            antialias: true
+        });
+    }
+
+    function updateVisibility() {
+        if (!viewer || !structuresLoaded) return;
+
+        if (proteinModel) {
+            proteinModel.setStyle({}, proteinVisible ? {
+                cartoon: {
+                    color: "#8296a7",
+                    opacity: 0.9
+                }
+            } : {});
+        }
+
+        if (ligandModel) {
+            ligandModel.setStyle({}, ligandVisible ? {
+                stick: {
+                    colorscheme: "greenCarbon",
+                    radius: 0.23
+                },
+                sphere: {
+                    colorscheme: "greenCarbon",
+                    scale: 0.22
+                }
+            } : {});
+        }
+
+        viewer.render();
+    }
+
+    async function loadStructures() {
+        try {
+            if (viewerElement.clientWidth === 0 ||
+                viewerElement.clientHeight === 0) {
+                throw new Error(
+                    "The 3D viewer has zero width or height."
+                );
+            }
+
+            createViewer();
+
+            const [proteinResponse, ligandResponse] =
+                await Promise.all([
+                    fetch({{ result.protein_url|tojson }}),
+                    fetch({{ result.ligand_url|tojson }})
+                ]);
+
+            if (!proteinResponse.ok) {
+                throw new Error(
+                    "Protein file request failed: HTTP " +
+                    proteinResponse.status
+                );
+            }
+
+            if (!ligandResponse.ok) {
+                throw new Error(
+                    "Ligand file request failed: HTTP " +
+                    ligandResponse.status
+                );
+            }
+
+            const [proteinText, ligandText] =
+                await Promise.all([
+                    proteinResponse.text(),
+                    ligandResponse.text()
+                ]);
+
+            if (!proteinText.includes("ATOM") &&
+                !proteinText.includes("HETATM")) {
+                throw new Error(
+                    "Protein file contains no readable atom records."
+                );
+            }
+
+            if (!ligandText.includes("ATOM") &&
+                !ligandText.includes("HETATM")) {
+                throw new Error(
+                    "Ligand file contains no readable atom records."
+                );
+            }
+
+            proteinModel = viewer.addModel(proteinText, "pdb");
+
+            proteinModel.setStyle({}, {
+                cartoon: {
+                    color: "#8296a7",
+                    opacity: 0.9
+                }
+            });
+
+            ligandModel = viewer.addModel(ligandText, "pdb");
+
+            ligandModel.setStyle({}, {
+                stick: {
+                    colorscheme: "greenCarbon",
+                    radius: 0.23
+                },
+                sphere: {
+                    colorscheme: "greenCarbon",
+                    scale: 0.22
+                }
+            });
+
+            structuresLoaded = true;
+
+            viewer.zoomTo();
+            viewer.resize();
+            viewer.render();
+
+            console.log(
+                "DockHub: protein and ligand structures loaded."
+            );
+
+        } catch (error) {
+            console.error("3D viewer error:", error);
+
+            viewerElement.innerHTML =
+                "<div style='padding:25px;color:#ffaaaa;" +
+                "font-size:13px;line-height:1.8'>" +
+                "<strong>Unable to load molecular structures.</strong><br>" +
+                error.message +
+                "</div>";
+        }
+    }
+
+    document.getElementById("proteinToggle")
+        .addEventListener("click", function () {
+            proteinVisible = !proteinVisible;
+            this.classList.toggle("active", proteinVisible);
+            updateVisibility();
+        });
+
+    document.getElementById("ligandToggle")
+        .addEventListener("click", function () {
+            ligandVisible = !ligandVisible;
+            this.classList.toggle("active", ligandVisible);
+            updateVisibility();
+        });
+
+    document.getElementById("resetView")
+        .addEventListener("click", function () {
+            if (viewer && structuresLoaded) {
+                viewer.zoomTo();
+                viewer.resize();
+                viewer.render();
+            }
+        });
+
+    document.getElementById("fullscreen")
+        .addEventListener("click", function () {
+            if (!document.fullscreenElement) {
+                viewerPanel.requestFullscreen().catch(function (error) {
+                    console.error("Fullscreen error:", error);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+    document.addEventListener("fullscreenchange", function () {
+        if (viewer) {
+            viewer.resize();
+            viewer.render();
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (viewer) {
+            viewer.resize();
+            viewer.render();
+        }
+    });
+
+    loadStructures();
+})();
+</script>
+
+{% endif %}
+
+<a class="back" href="/">← Return to DockHub</a>
+
+</main>
+
+<footer>
+    DockHub · Molecular Docking Platform · Computational Drug Discovery
+</footer>
+
+<script>
+const dockingForm = document.querySelector("form");
+
+if (dockingForm) {
+    dockingForm.addEventListener("submit", function() {
+        const button = document.getElementById("dockButton");
+
+        if (button) {
+            button.textContent = "Preparing Structures & Docking...";
+            button.style.opacity = ".7";
+            button.style.pointerEvents = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "report_id": "966605ec75c042978b5fde9f82b7046b",
+  "created_at": "2026-11-25T09:50:31.859476",
+  "candidates": [
+    {
+      "cid": 2244,
+      "name": "Aspirin",
+      "formula": "C9H8O4",
+      "weight": "180.16",
+      "xlogp": 1.2,
+      "tpsa": 63.6,
+      "donors": 1,
+      "acceptors": 4,
+      "iupac": "2-acetyloxybenzoic acid",
+      "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O",
+      "checks": [
+        {
+          "name": "Molecular weight",
+          "value": "180.16",
+          "limit": "\u2264 500 Da",
+          "passed": true
+        },
+        {
+          "name": "XLogP",
+          "value": 1.2,
+          "limit": "\u2264 5",
+          "passed": true
+        },
+        {
+          "name": "H-bond donors",
+          "value": 1,
+          "limit": "\u2264 5",
+          "passed": true
+        },
+        {
+          "name": "H-bond acceptors",
+          "value": 4,
+          "limit": "\u2264 10",
+          "passed": true
+        }
+      ],
+      "violations": 0,
+      "available_checks": 4,
+      "assessment": "Favourable Lipinski profile",
+      "best_affinity": null,
+      "docking_protein": null,
+      "protein_title": null,
+      "interactions": null,
+      "rank": 1
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "report_id": "3cd8ca344aba4ffc992ff4a1617f6188",
+  "created_at": "2026-11-25T10:11:45.615216",
+  "candidates": [
+    {
+      "cid": 54697325,
+      "name": "Omadacycline",
+      "formula": "C29H40N4O7",
+      "weight": "556.6",
+      "xlogp": 3,
+      "tpsa": 177,
+      "donors": 6,
+      "acceptors": 10,
+      "molecular_weight": "556.6",
+      "h_bond_donors": 6,
+      "h_bond_acceptors": 10,
+      "iupac": "(4S,4aS,5aR,12aR)-4,7-bis(dimethylamino)-9-[(2,2-dimethylpropylamino)methyl]-1,10,11,12a-tetrahydroxy-3,12-dioxo-4a,5,5a,6-tetrahydro-4H-tetracene-2-carboxamide",
+      "smiles": "CC(C)(C)CNCC1=CC(=C2CC3CC4C(C(=O)C(=C(C4(C(=O)C3=C(C2=C1O)O)O)O)C(=O)N)N(C)C)N(C)C",
+      "checks": {
+        "Molecular weight (\u2264 500 Da)": false,
+        "XLogP (\u2264 5)": true,
+        "H-bond donors (\u2264 5)": false,
+        "H-bond acceptors (\u2264 10)": true
+      },
+      "violations": 2,
+      "available_checks": 4,
+      "assessment": "Lower priority",
+      "best_affinity": null,
+      "docking_protein": null,
+      "pdb_id": null,
+      "protein_title": null,
+      "interactions": null,
+      "rank": 1
+    }
+  ]
+}

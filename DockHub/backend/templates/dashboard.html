@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DockHub | Drug Discovery Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080f1c;
+    --panel: #101c2d;
+    --panel2: #142238;
+    --border: #24364e;
+    --text: #eaf2ff;
+    --muted: #91a3ba;
+    --teal: #36d6c3;
+    --blue: #5799ff;
+    --green: #42d69b;
+    --red: #ff737e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: #0b1524;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--teal);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.nav-links a:hover {
+    color: var(--teal);
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.eyebrow {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    letter-spacing: -1.8px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+    max-width: 720px;
+}
+
+.section {
+    margin-top: 38px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.section h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 125px;
+    resize: vertical;
+    background: #091525;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px;
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--teal);
+}
+
+textarea::placeholder {
+    color: #63768e;
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+button, .download {
+    background: linear-gradient(135deg, #36d6c3, #299cbd);
+    border: none;
+    color: #071722;
+    font-weight: 800;
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover, .download:hover {
+    opacity: .88;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 28px;
+}
+
+.stat {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 21px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.candidate {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 24px;
+    margin-top: 17px;
+}
+
+.candidate-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.candidate h3 {
+    font-size: 17px;
+}
+
+.rank {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.status {
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #20364a;
+    color: var(--teal);
+}
+
+.properties {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.property {
+    padding: 15px;
+    border-radius: 9px;
+    background: #0d1929;
+    border: 1px solid #20344b;
+}
+
+.property span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.property strong {
+    font-size: 17px;
+}
+
+.checks {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.check {
+    font-size: 12px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: #0d1929;
+}
+
+.pass {
+    color: var(--green);
+}
+
+.fail {
+    color: var(--red);
+}
+
+.docking {
+    margin-top: 20px;
+    padding: 16px;
+    background: #0d1929;
+    border-radius: 9px;
+    border: 1px solid #20344b;
+}
+
+.docking h4 {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.docking p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.error {
+    padding: 13px 16px;
+    border: 1px solid #703a49;
+    background: #291a27;
+    color: #ffb5bd;
+    border-radius: 9px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.disclaimer {
+    margin-top: 30px;
+    color: #8295ad;
+    font-size: 11px;
+    line-height: 1.8;
+    padding: 17px;
+    border-left: 3px solid var(--teal);
+    background: #0c1827;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width: 750px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .container {
+        padding: 35px 17px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .properties {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 19px;
+    }
+}
+
+@media(max-width: 420px) {
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .checks {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Dock<span>Hub</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/protein">Protein</a>
+        <a href="/drug">Drug Database</a>
+        <a href="/docking">Docking</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="eyebrow">Research & Analysis Platform</div>
+
+    <h1>Drug Discovery Dashboard</h1>
+
+    <p class="subtitle">
+        Analyze drug candidates, evaluate their molecular properties,
+        review Lipinski's Rule of Five, and compare available molecular
+        docking results in one research workspace.
+    </p>
+
+    <section class="section">
+        <h2>Candidate Analysis</h2>
+
+        <p class="description">
+            Enter compound names or PubChem CIDs. Add multiple candidates
+            using a new line, comma, or semicolon.
+        </p>
+
+        <form method="POST" action="/dashboard">
+
+            <textarea
+                name="compounds"
+                placeholder="Example:
+Aspirin
+Ibuprofen
+Paracetamol
+Caffeine"
+                required
+            ></textarea>
+
+            <div class="form-footer">
+                <span class="hint">Maximum 10 candidates per analysis</span>
+                <button type="submit">Analyze Candidates →</button>
+            </div>
+
+        </form>
+    </section>
+
+    {% if errors %}
+    <section class="section">
+        <h2>Analysis Messages</h2>
+
+        {% for error in errors %}
+        <div class="error">{{ error }}</div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if candidates %}
+
+    <section class="section">
+
+        <div class="results-header">
+            <div>
+                <div class="eyebrow">Analysis Results</div>
+                <h2>Candidate Comparison</h2>
+                <p class="description">
+                    Candidates are ranked using Lipinski violations and
+                    available docking scores.
+                </p>
+            </div>
+
+            {% if report_id %}
+            <a class="download"
+               href="/dashboard/report/{{ report_id }}">
+                Download CSV Report ↓
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-label">Candidates Analyzed</div>
+                <div class="stat-value">{{ candidates|length }}</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Lipinski Compliant</div>
+                <div class="stat-value">
+                    {{ candidates|selectattr('assessment', 'equalto', 'Pass')|list|length }}
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">Docking Results Available</div>
+                <div class="stat-value">
+                    {{ candidates|selectattr('best_affinity', 'ne', none)|list|length }}
+                </div>
+            </div>
+
+        </div>
+
+        {% for candidate in candidates %}
+
+        <article class="candidate">
+
+            <div class="candidate-top">
+                <div>
+                    <div class="rank">RANK #{{ candidate.rank }}</div>
+                    <h3>{{ candidate.name }}</h3>
+                    <p class="hint">PubChem CID: {{ candidate.cid }}</p>
+                </div>
+
+                <span class="status">
+                    {{ candidate.assessment }}
+                </span>
+            </div>
+
+            <div class="properties">
+
+                <div class="property">
+                    <span>Molecular Weight</span>
+                    <strong>{{ candidate.molecular_weight if candidate.molecular_weight is not none else 'N/A' }}</strong>
+                </div>
+
+                <div class="property">
+                    <span>XLogP</span>
+                    <strong>{{ candidate.xlogp if candidate.xlogp is not none else 'N/A' }}</strong>
+                </div>
+
+                <div class="property">
+                    <span>H-Bond Donors</span>
+                    <strong>{{ candidate.h_bond_donors if candidate.h_bond_donors is not none else 'N/A' }}</strong>
+                </div>
+
+                <div class="property">
+                    <span>H-Bond Acceptors</span>
+                    <strong>{{ candidate.h_bond_acceptors if candidate.h_bond_acceptors is not none else 'N/A' }}</strong>
+                </div>
+
+            </div>
+
+            <div class="checks">
+                {% for check_name, check_value in candidate.checks.items() %}
+                <div class="check">
+                    {% if check_value %}
+                    <span class="pass">✓</span>
+                    {% else %}
+                    <span class="fail">✕</span>
+                    {% endif %}
+                    {{ check_name }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="docking">
+                <h4>Protein–Ligand Docking Analysis</h4>
+
+                {% if candidate.best_affinity is not none %}
+                    <p>
+                        Binding affinity (predicted):
+                        <strong>{{ candidate.best_affinity }} kcal/mol</strong>
+                    </p>
+
+                    <p>
+                        Protein:
+                        {{ candidate.protein_title or 'Not available' }}
+                    </p>
+
+                    <p>
+                        PDB ID:
+                        {{ candidate.pdb_id or 'Not available' }}
+                    </p>
+
+                    {% if candidate.interactions %}
+                        <p>
+                            Potential hydrogen bonds:
+                            {{ candidate.interactions.counts.get('hydrogen_bond', 0) }}
+                        </p>
+
+                        <p>
+                            Hydrophobic contacts:
+                            {{ candidate.interactions.counts.get('hydrophobic', 0) }}
+                        </p>
+
+                        <p>
+                            Other close contacts:
+                            {{ candidate.interactions.total_contacts or 0 }}
+                        </p>
+                    {% endif %}
+
+                {% else %}
+                    <p>
+                        No saved docking result found for this compound.
+                        Run Molecular Docking to include its predicted
+                        binding affinity and interaction analysis.
+                    </p>
+                {% endif %}
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </section>
+
+    {% else %}
+
+    <section class="section">
+        <div class="empty">
+            <h2>Ready for Discovery?</h2>
+            <p>
+                Your analysis results will appear here.<br>
+                Enter compound names or PubChem CIDs above to begin.
+            </p>
+        </div>
+    </section>
+
+    {% endif %}
+
+    <div class="disclaimer">
+        <strong>Scientific note:</strong>
+        Lipinski's Rule of Five is a preliminary oral drug-likeness
+        screening guideline, not proof of drug efficacy or safety.
+        Docking affinities are computational predictions, not
+        experimentally measured binding affinities. The interaction
+        analysis is distance-based and should be validated using
+        appropriate structural and experimental methods.
+    </div>
+
+</main>
+
+<footer class="footer">
+    DockHub · Molecular Research & Drug Discovery Platform
+</footer>
+
+</body>
+</html>

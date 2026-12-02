@@ -1,0 +1,36 @@
+{
+  "report_id": "9d87550bcf974279a83591dce4745924",
+  "created_at": "2026-11-26T10:07:03.502077",
+  "candidates": [
+    {
+      "cid": 1983,
+      "name": "Acetaminophen",
+      "formula": "C8H9NO2",
+      "weight": "151.16",
+      "xlogp": 0.5,
+      "tpsa": 49.3,
+      "donors": 2,
+      "acceptors": 2,
+      "molecular_weight": "151.16",
+      "h_bond_donors": 2,
+      "h_bond_acceptors": 2,
+      "iupac": "N-(4-hydroxyphenyl)acetamide",
+      "smiles": "CC(=O)NC1=CC=C(C=C1)O",
+      "checks": {
+        "Molecular weight (\u2264 500 Da)": true,
+        "XLogP (\u2264 5)": true,
+        "H-bond donors (\u2264 5)": true,
+        "H-bond acceptors (\u2264 10)": true
+      },
+      "violations": 0,
+      "available_checks": 4,
+      "assessment": "Pass",
+      "best_affinity": null,
+      "docking_protein": null,
+      "pdb_id": null,
+      "protein_title": null,
+      "interactions": null,
+      "rank": 1
+    }
+  ]
+}
