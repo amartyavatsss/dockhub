@@ -42,3 +42,4 @@ dist/
 # Temporary files
 *.tmp
 *.bak
+backend/venv311/
