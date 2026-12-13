@@ -4,426 +4,543 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DockHub | Drug Discovery Dashboard</title>
+<title>DockHub | Research Command Centre</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-:root {
-    --bg: #080f1c;
-    --panel: #101c2d;
-    --panel2: #142238;
-    --border: #24364e;
-    --text: #eaf2ff;
-    --muted: #91a3ba;
-    --teal: #36d6c3;
-    --blue: #5799ff;
-    --green: #42d69b;
-    --red: #ff737e;
+:root{
+    --bg:#030914;
+    --surface:#0a1727;
+    --panel:#0d1c2e;
+    --panel2:#12243a;
+    --border:rgba(255,255,255,.085);
+    --text:#edf7ff;
+    --muted:#8da3b8;
+    --teal:#42f5d7;
+    --blue:#55a6ff;
+    --violet:#a78bfa;
+    --green:#42d69b;
+    --red:#ff737e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    background:
+        radial-gradient(ellipse at 10% 0%,rgba(66,245,215,.10),transparent 35%),
+        radial-gradient(ellipse at 90% 30%,rgba(85,100,255,.09),transparent 35%),
+        var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+#particles{
+    position:fixed;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:0;
+}
+.ambient{
+    position:fixed;width:400px;height:400px;
+    border-radius:50%;filter:blur(110px);
+    opacity:.12;pointer-events:none;z-index:0;
+    animation:floatGlow 15s ease-in-out infinite alternate;
+}
+.ambient.one{background:#00e4c5;top:-220px;left:-180px}
+.ambient.two{background:#7657ff;right:-220px;bottom:-200px;animation-delay:-7s}
+@keyframes floatGlow{
+    to{transform:translate(90px,80px) scale(1.25)}
+}
+.navbar{
+    height:76px;padding:0 7%;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(4,12,24,.83);
+    border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(20px);
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1.2px}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:25px;align-items:center;flex-wrap:wrap}
+.nav-links a{
+    color:var(--muted);font-size:11px;font-weight:600;
+    transition:.25s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--teal)}
+.container{
+    position:relative;z-index:1;
+    max-width:1350px;margin:auto;padding:48px 28px 65px;
+}
+.eyebrow{
+    font-family:"Space Mono",monospace;
+    font-size:9px;letter-spacing:2px;
+    color:var(--teal);font-weight:700;
+    margin-bottom:13px;
+}
+.hero{
+    display:flex;justify-content:space-between;
+    align-items:flex-end;gap:25px;flex-wrap:wrap;
+    margin-bottom:32px;animation:fadeUp .7s ease both;
+}
+h1{
+    font-size:clamp(32px,4vw,48px);
+    letter-spacing:-2px;margin-bottom:13px;
+    background:linear-gradient(100deg,#fff,#42f5d7 65%,#91baff);
+    color:transparent;background-clip:text;-webkit-background-clip:text;
+}
+.subtitle{
+    color:var(--muted);font-size:12px;
+    line-height:1.9;max-width:700px;
+}
+.hero-status{
+    display:flex;align-items:center;gap:9px;
+    padding:11px 15px;border-radius:30px;
+    border:1px solid rgba(66,245,215,.2);
+    background:rgba(66,245,215,.055);
+    color:var(--teal);font-size:10px;
+    font-family:"Space Mono",monospace;
+}
+.status-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--green);box-shadow:0 0 12px var(--green);
+}
+.section{
+    margin-top:25px;padding:25px;
+    background:linear-gradient(145deg,rgba(13,28,46,.96),rgba(8,21,36,.96));
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:0 15px 45px rgba(0,0,0,.17);
+    position:relative;overflow:hidden;
+    animation:fadeUp .7s ease both;
+}
+.section::before{
+    content:"";position:absolute;top:0;left:-100%;
+    height:1px;width:65%;
+    background:linear-gradient(90deg,transparent,var(--teal),transparent);
+    animation:scan 9s linear infinite;
+}
+@keyframes scan{to{left:150%}}
+.section-title{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;flex-wrap:wrap;margin-bottom:8px;
+}
+.section h2{font-size:16px;letter-spacing:-.4px}
+.description{
+    color:var(--muted);font-size:11px;
+    line-height:1.9;margin-bottom:20px;
+}
+textarea{
+    width:100%;min-height:125px;resize:vertical;
+    background:#061321;border:1px solid var(--border);
+    border-radius:10px;padding:17px;
+    color:var(--text);font:12px Inter;
+    line-height:1.8;outline:none;transition:.25s;
+}
+textarea:focus{
+    border-color:var(--teal);
+    box-shadow:0 0 0 3px rgba(66,245,215,.07);
+}
+textarea::placeholder{color:#5f748b}
+.form-footer{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:14px;margin-top:16px;
+}
+.hint{color:var(--muted);font-size:10px;line-height:1.7}
+button,.download{
+    display:inline-flex;align-items:center;justify-content:center;
+    gap:9px;border:0;border-radius:8px;
+    padding:13px 19px;
+    background:linear-gradient(120deg,var(--teal),#75baff);
+    color:#04131e;font-size:11px;font-weight:800;
+    cursor:pointer;transition:.25s;
+}
+button:hover,.download:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(66,245,215,.18);
+}
+.error{
+    padding:13px 15px;margin-top:12px;
+    border:1px solid rgba(255,115,126,.3);
+    background:rgba(255,80,100,.08);
+    color:#ffb5bd;border-radius:9px;font-size:11px;
+}
+.stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;margin-top:23px;
+}
+.stat{
+    position:relative;overflow:hidden;
+    padding:21px;border:1px solid var(--border);
+    border-radius:12px;background:rgba(16,36,58,.78);
+    transition:.3s;
+}
+.stat:hover{
+    transform:translateY(-4px);
+    border-color:rgba(66,245,215,.35);
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+.stat::after{
+    content:"";position:absolute;width:95px;height:95px;
+    border-radius:50%;right:-40px;top:-40px;
+    background:rgba(66,245,215,.08);filter:blur(5px);
+}
+.stat-top{
+    display:flex;justify-content:space-between;
+    align-items:center;margin-bottom:17px;
+}
+.stat-label{color:var(--muted);font-size:10px;font-weight:600}
+.stat-icon{
+    width:34px;height:34px;border-radius:9px;
+    display:grid;place-items:center;
+    color:var(--teal);background:rgba(66,245,215,.09);
+    border:1px solid rgba(66,245,215,.12);
+}
+.stat-value{font-size:31px;font-weight:800;letter-spacing:-1.5px}
+.stat-foot{font-size:9px;color:var(--muted);margin-top:7px}
+
+/* RECENT DOCKING ACTIVITY */
+.activity-list{
+    display:grid;
+    gap:12px;
+    margin-top:20px;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+.activity-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    flex-wrap:wrap;
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:rgba(7,19,33,.85);
+    transition:.3s;
 }
 
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, sans-serif;
-    min-height: 100vh;
+.activity-card:hover{
+    border-color:rgba(66,245,215,.35);
+    transform:translateY(-2px);
+    background:rgba(13,35,53,.9);
 }
 
-.navbar {
-    height: 76px;
-    padding: 0 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    background: #0b1524;
+.activity-main{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
 }
 
-.logo {
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: -1px;
+.activity-icon{
+    width:43px;
+    height:43px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    color:var(--teal);
+    background:rgba(66,245,215,.09);
+    border:1px solid rgba(66,245,215,.18);
+    font-size:17px;
 }
 
-.logo span {
-    color: var(--teal);
+.activity-info{
+    min-width:0;
 }
 
-.nav-links {
-    display: flex;
-    gap: 25px;
+.activity-info h3{
+    font-size:13px;
+    margin-bottom:7px;
+    overflow-wrap:anywhere;
 }
 
-.nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
+.activity-meta{
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
 }
 
-.nav-links a:hover {
-    color: var(--teal);
+.activity-metrics{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
-.container {
-    max-width: 1250px;
-    margin: auto;
-    padding: 55px 25px;
+.activity-metric span{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    margin-bottom:6px;
+    letter-spacing:.6px;
 }
 
-.eyebrow {
-    color: var(--teal);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
+.activity-metric strong{
+    color:var(--teal);
+    font-family:"Space Mono",monospace;
+    font-size:12px;
 }
 
-h1 {
-    font-size: clamp(30px, 5vw, 43px);
-    letter-spacing: -1.8px;
-    margin-bottom: 12px;
+.activity-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 13px;
+    border:1px solid rgba(66,245,215,.25);
+    border-radius:8px;
+    background:rgba(66,245,215,.07);
+    color:var(--teal);
+    font-size:10px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:.25s;
 }
 
-.subtitle {
-    color: var(--muted);
-    line-height: 1.7;
-    font-size: 14px;
-    max-width: 720px;
+.activity-button:hover{
+    background:var(--teal);
+    color:#04131e;
+    transform:translateY(-2px);
 }
 
-.section {
-    margin-top: 38px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px;
+.activity-empty{
+    padding:25px 15px;
+    text-align:center;
+    border:1px dashed rgba(255,255,255,.12);
+    border-radius:10px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.9;
 }
 
-.section h2 {
-    font-size: 18px;
-    margin-bottom: 10px;
+.activity-empty i{
+    display:block;
+    color:var(--teal);
+    font-size:23px;
+    margin-bottom:12px;
 }
 
-.description {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-    margin-bottom: 22px;
-}
-
-textarea {
-    width: 100%;
-    min-height: 125px;
-    resize: vertical;
-    background: #091525;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 17px;
-    color: var(--text);
-    font-family: Inter, sans-serif;
-    font-size: 14px;
-    outline: none;
-}
-
-textarea:focus {
-    border-color: var(--teal);
-}
-
-textarea::placeholder {
-    color: #63768e;
-}
-
-.form-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 18px;
-}
-
-.hint {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-button, .download {
-    background: linear-gradient(135deg, #36d6c3, #299cbd);
-    border: none;
-    color: #071722;
-    font-weight: 800;
-    padding: 13px 22px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-size: 13px;
-    text-decoration: none;
-    display: inline-block;
-}
-
-button:hover, .download:hover {
-    opacity: .88;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 17px;
-    margin-top: 28px;
-}
-
-.stat {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 21px;
-}
-
-.stat-label {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 12px;
-}
-
-.stat-value {
-    font-size: 28px;
-    font-weight: 800;
-}
-
-.results-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.candidate {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 24px;
-    margin-top: 17px;
-}
-
-.candidate-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-
-.candidate h3 {
-    font-size: 17px;
-}
-
-.rank {
-    color: var(--teal);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 7px;
-}
-
-.status {
-    padding: 7px 11px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    background: #20364a;
-    color: var(--teal);
-}
-
-.properties {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
-
-.property {
-    padding: 15px;
-    border-radius: 9px;
-    background: #0d1929;
-    border: 1px solid #20344b;
-}
-
-.property span {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-bottom: 9px;
-}
-
-.property strong {
-    font-size: 17px;
-}
-
-.checks {
-    margin-top: 20px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-.check {
-    font-size: 12px;
-    padding: 11px 13px;
-    border-radius: 8px;
-    background: #0d1929;
-}
-
-.pass {
-    color: var(--green);
-}
-
-.fail {
-    color: var(--red);
-}
-
-.docking {
-    margin-top: 20px;
-    padding: 16px;
-    background: #0d1929;
-    border-radius: 9px;
-    border: 1px solid #20344b;
-}
-
-.docking h4 {
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.docking p {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-.error {
-    padding: 13px 16px;
-    border: 1px solid #703a49;
-    background: #291a27;
-    color: #ffb5bd;
-    border-radius: 9px;
-    font-size: 12px;
-    margin-top: 12px;
-}
-
-.empty {
-    text-align: center;
-    padding: 35px 15px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.disclaimer {
-    margin-top: 30px;
-    color: #8295ad;
-    font-size: 11px;
-    line-height: 1.8;
-    padding: 17px;
-    border-left: 3px solid var(--teal);
-    background: #0c1827;
-}
-
-.footer {
-    text-align: center;
-    padding: 30px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-}
-
-@media(max-width: 750px) {
-    .navbar {
-        padding: 0 5%;
+@media(max-width:600px){
+    .activity-card{
+        align-items:flex-start;
     }
-
-    .nav-links {
-        gap: 12px;
+    .activity-metrics{
+        width:100%;
+        justify-content:space-between;
+        gap:12px;
     }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .container {
-        padding: 35px 17px;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .properties {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .section {
-        padding: 19px;
+    .activity-button{
+        width:100%;
     }
 }
 
-@media(max-width: 420px) {
-    .nav-links {
-        gap: 8px;
-    }
-
-    .nav-links a {
-        font-size: 10px;
-    }
-
-    .checks {
-        grid-template-columns: 1fr;
-    }
+.candidate{
+    background:rgba(7,19,33,.85);
+    border:1px solid var(--border);
+    border-radius:13px;padding:21px;
+    margin-top:15px;transition:.3s;
+}
+.candidate:hover{
+    border-color:rgba(66,245,215,.35);
+    transform:translateY(-2px);
+}
+.candidate-top{
+    display:flex;justify-content:space-between;
+    align-items:center;gap:12px;flex-wrap:wrap;
+    margin-bottom:20px;
+}
+.rank{
+    font-family:"Space Mono",monospace;
+    font-size:9px;letter-spacing:1.5px;
+    color:var(--teal);margin-bottom:8px;
+}
+.candidate h3{font-size:17px;margin-bottom:7px}
+.candidate-meta{font-size:10px;color:var(--muted)}
+.status{
+    padding:8px 12px;border-radius:25px;
+    font-size:9px;font-weight:800;
+    border:1px solid rgba(66,245,215,.2);
+    background:rgba(66,245,215,.07);color:var(--teal);
+}
+.properties{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+}
+.property{
+    padding:14px;border:1px solid var(--border);
+    border-radius:9px;background:rgba(17,37,59,.65);
+}
+.property span{
+    display:block;color:var(--muted);
+    font-size:9px;margin-bottom:9px;
+}
+.property strong{font-size:17px;overflow-wrap:anywhere}
+.mini-heading{
+    display:flex;align-items:center;gap:8px;
+    font-family:"Space Mono",monospace;
+    font-size:9px;letter-spacing:1px;
+    color:#c7d8e5;margin:22px 0 11px;
+}
+.mini-heading i{color:var(--teal)}
+.checks{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+}
+.check{
+    display:flex;align-items:center;gap:9px;
+    padding:11px;border-radius:8px;
+    background:rgba(17,37,59,.65);
+    border:1px solid var(--border);
+    color:#cbd9e6;font-size:10px;
+}
+.pass{color:var(--green)}
+.fail{color:var(--red)}
+.docking{
+    margin-top:19px;padding:17px;
+    border:1px solid var(--border);
+    border-radius:10px;background:rgba(14,31,50,.85);
+}
+.docking-heading{
+    display:flex;align-items:center;gap:9px;
+    font-size:11px;font-weight:700;margin-bottom:14px;
+}
+.docking-heading i{color:var(--teal)}
+.affinity{
+    color:var(--teal);font-size:24px;
+    font-weight:800;letter-spacing:-1px;
+}
+.affinity-caption{color:var(--muted);font-size:9px;margin:5px 0 14px}
+.docking-details{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;margin-top:12px;
+}
+.docking-detail{
+    padding:10px;border-radius:7px;
+    background:rgba(3,12,24,.55);
+}
+.docking-detail span{
+    display:block;color:var(--muted);
+    font-size:9px;margin-bottom:6px;
+}
+.docking-detail strong{font-size:11px;overflow-wrap:anywhere}
+.docking-empty{
+    padding:13px;border-radius:8px;
+    background:rgba(3,12,24,.5);
+    color:var(--muted);font-size:10px;line-height:1.8;
+}
+.candidate-footer{
+    margin-top:17px;padding-top:13px;
+    border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;
+    align-items:center;gap:10px;flex-wrap:wrap;
+}
+.candidate-footer span{font-size:9px;color:var(--muted)}
+.candidate-footer strong{color:var(--teal)}
+.empty{text-align:center;padding:50px 15px;color:var(--muted)}
+.empty-icon{
+    width:60px;height:60px;margin:0 auto 17px;
+    display:grid;place-items:center;border-radius:16px;
+    background:rgba(66,245,215,.08);
+    border:1px solid rgba(66,245,215,.2);
+    color:var(--teal);font-size:22px;
+}
+.empty h2{margin-bottom:10px;color:var(--text)}
+.empty p{font-size:11px;line-height:1.9}
+.disclaimer{
+    margin-top:25px;padding:17px;
+    border-left:2px solid var(--violet);
+    background:rgba(167,139,250,.055);
+    border-radius:0 9px 9px 0;
+    color:#9eafc0;font-size:10px;line-height:1.9;
+}
+.disclaimer strong{color:#d7caff}
+.footer{
+    position:relative;z-index:1;
+    text-align:center;padding:25px;
+    border-top:1px solid var(--border);
+    color:var(--muted);font-size:9px;
+}
+.footer span{color:var(--teal)}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:850px){
+    .navbar{padding:0 5%}
+    .nav-links{gap:13px}
+    .nav-links a{font-size:10px}
+    .properties{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+    .navbar{height:auto;min-height:70px;padding-top:14px;padding-bottom:14px;gap:15px;flex-wrap:wrap}
+    .container{padding:32px 15px 45px}
+    .section{padding:18px}
+    .stats{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+    .form-footer{align-items:stretch}
+    .form-footer button{width:100%}
+    .download{width:100%}
+    .docking-details{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
 
+<canvas id="particles"></canvas>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
 <nav class="navbar">
-    <div class="logo">Dock<span>Hub</span></div>
+    <a href="/" class="logo">Dock<span>Hub</span></a>
 
     <div class="nav-links">
         <a href="/">Home</a>
         <a href="/protein">Protein</a>
         <a href="/drug">Drug Database</a>
         <a href="/docking">Docking</a>
-        <a href="/dashboard">Dashboard</a>
+        <a href="/batch-docking">Batch Docking</a>
+        <a href="/analytics">Analytics</a>
     </div>
 </nav>
 
 <main class="container">
 
-    <div class="eyebrow">Research & Analysis Platform</div>
+    <header class="hero">
+        <div>
+            <div class="eyebrow">DOCKHUB / RESEARCH INTELLIGENCE</div>
+            <h1>Research Command Centre</h1>
+            <p class="subtitle">
+                Analyze drug candidates, evaluate molecular properties,
+                assess Lipinski compliance and review protein–ligand docking
+                predictions in one integrated research workspace.
+            </p>
+        </div>
 
-    <h1>Drug Discovery Dashboard</h1>
-
-    <p class="subtitle">
-        Analyze drug candidates, evaluate their molecular properties,
-        review Lipinski's Rule of Five, and compare available molecular
-        docking results in one research workspace.
-    </p>
+        <div class="hero-status">
+            <span class="status-dot"></span>
+            ANALYSIS WORKSPACE
+        </div>
+    </header>
 
     <section class="section">
-        <h2>Candidate Analysis</h2>
+        <div class="eyebrow">01 / CANDIDATE SCREENING</div>
+        <div class="section-title">
+            <h2>New Screening Analysis</h2>
+            <i class="fa-solid fa-microscope" style="color:var(--teal)"></i>
+        </div>
 
         <p class="description">
             Enter compound names or PubChem CIDs. Add multiple candidates
-            using a new line, comma, or semicolon.
+            using a new line, comma or semicolon.
         </p>
 
         <form method="POST" action="/dashboard">
-
             <textarea
                 name="compounds"
                 placeholder="Example:
@@ -435,67 +552,204 @@ Caffeine"
             ></textarea>
 
             <div class="form-footer">
-                <span class="hint">Maximum 10 candidates per analysis</span>
-                <button type="submit">Analyze Candidates →</button>
-            </div>
+                <span class="hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Maximum 10 candidates per analysis
+                </span>
 
+                <button type="submit">
+                    Run Candidate Analysis
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
         </form>
     </section>
 
     {% if errors %}
     <section class="section">
+        <div class="eyebrow">SYSTEM MESSAGES</div>
         <h2>Analysis Messages</h2>
 
         {% for error in errors %}
-        <div class="error">{{ error }}</div>
+        <div class="error">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            {{ error }}
+        </div>
         {% endfor %}
     </section>
     {% endif %}
+
+<section class="section">
+
+    <div class="section-title">
+        <div>
+            <div class="eyebrow">02 / DOCKING HISTORY</div>
+            <h2>Recent Docking Activity</h2>
+        </div>
+
+        <span class="hero-status">
+            <span class="status-dot"></span>
+            SAVED RESULTS
+        </span>
+    </div>
+
+    <p class="description">
+        Access your latest successful molecular docking runs and reopen
+        their 3D protein–ligand structures.
+    </p>
+
+    {% if recent_dockings %}
+
+    <div class="activity-list">
+
+        {% for job in recent_dockings %}
+
+        <article class="activity-card">
+
+            <div class="activity-main">
+
+                <div class="activity-icon">
+                    <i class="fa-solid fa-dna"></i>
+                </div>
+
+                <div class="activity-info">
+                    <h3>{{ job.compound }}</h3>
+
+                    <div class="activity-meta">
+                        PubChem CID: {{ job.cid }}
+                        &nbsp;·&nbsp;
+                        Protein: {{ job.pdb_id }}
+                        <br>
+                        {{ job.protein_title }}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="activity-metrics">
+
+                <div class="activity-metric">
+                    <span>BINDING AFFINITY</span>
+                    <strong>
+                        {% if job.best_affinity is not none %}
+                            {{ job.best_affinity }} kcal/mol
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="activity-metric">
+                    <span>H-BONDS</span>
+                    <strong>{{ job.hydrogen_bonds }}</strong>
+                </div>
+
+                <div class="activity-metric">
+                    <span>HYDROPHOBIC</span>
+                    <strong>{{ job.hydrophobic }}</strong>
+                </div>
+
+                <div class="activity-metric">
+                    <span>TOTAL CONTACTS</span>
+                    <strong>{{ job.total_contacts }}</strong>
+                </div>
+
+            </div>
+
+            <a
+                class="activity-button"
+                href="{{ url_for('visualize_docking_job', job_id=job.job_id) }}"
+            >
+                <i class="fa-solid fa-cube"></i>
+                View 3D Structure
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="activity-empty">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <strong>No docking activity yet</strong>
+        <br>
+        Your successful docking runs will automatically appear here.
+        Start by using the Molecular Docking workspace.
+    </div>
+
+    {% endif %}
+
+</section>
 
     {% if candidates %}
 
     <section class="section">
 
-        <div class="results-header">
+        <div class="section-title">
             <div>
-                <div class="eyebrow">Analysis Results</div>
-                <h2>Candidate Comparison</h2>
-                <p class="description">
-                    Candidates are ranked using Lipinski violations and
-                    available docking scores.
-                </p>
+                <div class="eyebrow">02 / SCREENING OVERVIEW</div>
+                <h2>Analysis Summary</h2>
             </div>
 
             {% if report_id %}
-            <a class="download"
-               href="/dashboard/report/{{ report_id }}">
-                Download CSV Report ↓
+            <a class="download" href="/dashboard/report/{{ report_id }}">
+                <i class="fa-solid fa-file-csv"></i>
+                Export CSV
             </a>
             {% endif %}
         </div>
 
+        <p class="description">
+            Overview of the candidates processed in this screening session.
+        </p>
+
         <div class="stats">
 
             <div class="stat">
-                <div class="stat-label">Candidates Analyzed</div>
+                <div class="stat-top">
+                    <span class="stat-label">CANDIDATES ANALYZED</span>
+                    <span class="stat-icon"><i class="fa-solid fa-flask"></i></span>
+                </div>
                 <div class="stat-value">{{ candidates|length }}</div>
+                <div class="stat-foot">Compounds in this screening</div>
             </div>
 
             <div class="stat">
-                <div class="stat-label">Lipinski Compliant</div>
+                <div class="stat-top">
+                    <span class="stat-label">LIPINSKI COMPLIANT</span>
+                    <span class="stat-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                </div>
                 <div class="stat-value">
                     {{ candidates|selectattr('assessment', 'equalto', 'Pass')|list|length }}
                 </div>
+                <div class="stat-foot">Candidates passing the assessment</div>
             </div>
 
             <div class="stat">
-                <div class="stat-label">Docking Results Available</div>
+                <div class="stat-top">
+                    <span class="stat-label">DOCKING RESULTS</span>
+                    <span class="stat-icon"><i class="fa-solid fa-atom"></i></span>
+                </div>
                 <div class="stat-value">
                     {{ candidates|selectattr('best_affinity', 'ne', none)|list|length }}
                 </div>
+                <div class="stat-foot">Candidates with saved docking results</div>
             </div>
 
         </div>
+    </section>
+
+    <section class="section">
+
+        <div class="eyebrow">03 / MOLECULAR INTELLIGENCE</div>
+        <h2>Candidate Comparison</h2>
+        <p class="description">
+            Review molecular descriptors, Lipinski rule assessment and
+            available docking results for each candidate.
+        </p>
 
         {% for candidate in candidates %}
 
@@ -503,47 +757,64 @@ Caffeine"
 
             <div class="candidate-top">
                 <div>
-                    <div class="rank">RANK #{{ candidate.rank }}</div>
+                    <div class="rank">CANDIDATE / RANK #{{ candidate.rank }}</div>
                     <h3>{{ candidate.name }}</h3>
-                    <p class="hint">PubChem CID: {{ candidate.cid }}</p>
+                    <p class="candidate-meta">
+                        PUBCHEM CID: {{ candidate.cid }}
+                    </p>
                 </div>
 
                 <span class="status">
+                    {% if candidate.assessment == 'Pass' %}
+                    <i class="fa-solid fa-circle-check"></i>
+                    {% else %}
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    {% endif %}
                     {{ candidate.assessment }}
                 </span>
+            </div>
+
+            <div class="mini-heading">
+                <i class="fa-solid fa-atom"></i>
+                MOLECULAR DESCRIPTORS
             </div>
 
             <div class="properties">
 
                 <div class="property">
-                    <span>Molecular Weight</span>
+                    <span>MOLECULAR WEIGHT</span>
                     <strong>{{ candidate.molecular_weight if candidate.molecular_weight is not none else 'N/A' }}</strong>
                 </div>
 
                 <div class="property">
-                    <span>XLogP</span>
+                    <span>XLOGP</span>
                     <strong>{{ candidate.xlogp if candidate.xlogp is not none else 'N/A' }}</strong>
                 </div>
 
                 <div class="property">
-                    <span>H-Bond Donors</span>
+                    <span>H-BOND DONORS</span>
                     <strong>{{ candidate.h_bond_donors if candidate.h_bond_donors is not none else 'N/A' }}</strong>
                 </div>
 
                 <div class="property">
-                    <span>H-Bond Acceptors</span>
+                    <span>H-BOND ACCEPTORS</span>
                     <strong>{{ candidate.h_bond_acceptors if candidate.h_bond_acceptors is not none else 'N/A' }}</strong>
                 </div>
 
+            </div>
+
+            <div class="mini-heading">
+                <i class="fa-solid fa-shield-halved"></i>
+                LIPINSKI RULE OF FIVE
             </div>
 
             <div class="checks">
                 {% for check_name, check_value in candidate.checks.items() %}
                 <div class="check">
                     {% if check_value %}
-                    <span class="pass">✓</span>
+                    <i class="fa-solid fa-circle-check pass"></i>
                     {% else %}
-                    <span class="fail">✕</span>
+                    <i class="fa-solid fa-circle-xmark fail"></i>
                     {% endif %}
                     {{ check_name }}
                 </div>
@@ -551,48 +822,73 @@ Caffeine"
             </div>
 
             <div class="docking">
-                <h4>Protein–Ligand Docking Analysis</h4>
+
+                <div class="docking-heading">
+                    <i class="fa-solid fa-dna"></i>
+                    PROTEIN–LIGAND DOCKING
+                </div>
 
                 {% if candidate.best_affinity is not none %}
-                    <p>
-                        Binding affinity (predicted):
-                        <strong>{{ candidate.best_affinity }} kcal/mol</strong>
-                    </p>
 
-                    <p>
-                        Protein:
-                        {{ candidate.protein_title or 'Not available' }}
-                    </p>
+                <div class="affinity">
+                    {{ candidate.best_affinity }} kcal/mol
+                </div>
+                <div class="affinity-caption">
+                    PREDICTED BINDING AFFINITY
+                </div>
 
-                    <p>
-                        PDB ID:
-                        {{ candidate.pdb_id or 'Not available' }}
-                    </p>
+                <div class="docking-details">
+
+                    <div class="docking-detail">
+                        <span>PROTEIN</span>
+                        <strong>{{ candidate.protein_title or 'Not available' }}</strong>
+                    </div>
+
+                    <div class="docking-detail">
+                        <span>PDB IDENTIFIER</span>
+                        <strong>{{ candidate.pdb_id or 'Not available' }}</strong>
+                    </div>
 
                     {% if candidate.interactions %}
-                        <p>
-                            Potential hydrogen bonds:
-                            {{ candidate.interactions.counts.get('hydrogen_bond', 0) }}
-                        </p>
 
-                        <p>
-                            Hydrophobic contacts:
-                            {{ candidate.interactions.counts.get('hydrophobic', 0) }}
-                        </p>
+                    <div class="docking-detail">
+                        <span>HYDROGEN BONDS</span>
+                        <strong>{{ candidate.interactions.counts.get('hydrogen_bond', 0) }}</strong>
+                    </div>
 
-                        <p>
-                            Other close contacts:
-                            {{ candidate.interactions.total_contacts or 0 }}
-                        </p>
+                    <div class="docking-detail">
+                        <span>HYDROPHOBIC CONTACTS</span>
+                        <strong>{{ candidate.interactions.counts.get('hydrophobic', 0) }}</strong>
+                    </div>
+
+                    <div class="docking-detail">
+                        <span>TOTAL CLOSE CONTACTS</span>
+                        <strong>{{ candidate.interactions.total_contacts or 0 }}</strong>
+                    </div>
+
                     {% endif %}
 
+                </div>
+
                 {% else %}
-                    <p>
-                        No saved docking result found for this compound.
-                        Run Molecular Docking to include its predicted
-                        binding affinity and interaction analysis.
-                    </p>
+
+                <div class="docking-empty">
+                    <i class="fa-solid fa-circle-info"></i>
+                    No saved docking result found for this compound.
+                    Run Molecular Docking to include its predicted binding
+                    affinity and interaction analysis.
+                </div>
+
                 {% endif %}
+
+            </div>
+
+            <div class="candidate-footer">
+                <span>SCREENING RESULT</span>
+                <span>
+                    Assessment:
+                    <strong>{{ candidate.assessment }}</strong>
+                </span>
             </div>
 
         </article>
@@ -605,9 +901,12 @@ Caffeine"
 
     <section class="section">
         <div class="empty">
-            <h2>Ready for Discovery?</h2>
+            <div class="empty-icon">
+                <i class="fa-solid fa-dna"></i>
+            </div>
+            <h2>Ready for Molecular Discovery?</h2>
             <p>
-                Your analysis results will appear here.<br>
+                Your candidate analysis will appear here.<br>
                 Enter compound names or PubChem CIDs above to begin.
             </p>
         </div>
@@ -616,20 +915,110 @@ Caffeine"
     {% endif %}
 
     <div class="disclaimer">
-        <strong>Scientific note:</strong>
+        <strong><i class="fa-solid fa-circle-info"></i> SCIENTIFIC NOTE</strong><br>
         Lipinski's Rule of Five is a preliminary oral drug-likeness
         screening guideline, not proof of drug efficacy or safety.
-        Docking affinities are computational predictions, not
-        experimentally measured binding affinities. The interaction
-        analysis is distance-based and should be validated using
-        appropriate structural and experimental methods.
+        Docking affinities are computational predictions, not experimentally
+        measured binding affinities. Distance-based interaction analysis
+        should be validated using appropriate structural and experimental methods.
     </div>
 
 </main>
 
 <footer class="footer">
-    DockHub · Molecular Research & Drug Discovery Platform
+    <span>DOCKHUB</span> · Molecular Research & Drug Discovery Platform
 </footer>
+
+<script>
+(function(){
+
+    const canvas=document.getElementById("particles");
+    const ctx=canvas.getContext("2d");
+
+    let width,height,particles=[];
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function resize(){
+
+        const dpr=Math.min(window.devicePixelRatio||1,2);
+
+        width=window.innerWidth;
+        height=window.innerHeight;
+
+        canvas.width=width*dpr;
+        canvas.height=height*dpr;
+
+        canvas.style.width=width+"px";
+        canvas.style.height=height+"px";
+
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+
+        const count=Math.min(65,Math.max(25,Math.floor(width/22)));
+
+        particles=Array.from({length:count},()=>({
+            x:Math.random()*width,
+            y:Math.random()*height,
+            vx:(Math.random()-.5)*.3,
+            vy:(Math.random()-.5)*.3,
+            r:Math.random()*1.6+.5
+        }));
+
+    }
+
+    function draw(){
+
+        ctx.clearRect(0,0,width,height);
+
+        particles.forEach((p,i)=>{
+
+            if(!reduced){
+
+                p.x+=p.vx;
+                p.y+=p.vy;
+
+                if(p.x<0||p.x>width)p.vx*=-1;
+                if(p.y<0||p.y>height)p.vy*=-1;
+
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+            ctx.fillStyle="rgba(66,245,215,.55)";
+            ctx.fill();
+
+            for(let j=i+1;j<particles.length;j++){
+
+                const q=particles[j];
+                const dx=p.x-q.x;
+                const dy=p.y-q.y;
+                const distance=Math.hypot(dx,dy);
+
+                if(distance<105){
+
+                    ctx.beginPath();
+                    ctx.moveTo(p.x,p.y);
+                    ctx.lineTo(q.x,q.y);
+
+                    ctx.strokeStyle="rgba(66,180,220,"+(1-distance/105)*.13+")";
+                    ctx.stroke();
+
+                }
+
+            }
+
+        });
+
+        if(!reduced)requestAnimationFrame(draw);
+
+    }
+
+    window.addEventListener("resize",resize);
+    resize();
+    draw();
+
+})();
+</script>
 
 </body>
 </html>

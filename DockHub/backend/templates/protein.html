@@ -7,6 +7,12 @@
 
     <title>Protein Explorer | DockHub</title>
 
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <!-- Molstar 3D Viewer -->
     <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/pdbe-molstar@3.12.0/build/pdbe-molstar.css">
@@ -14,244 +20,983 @@
     <script src="https://cdn.jsdelivr.net/npm/pdbe-molstar@3.12.0/build/pdbe-molstar-component.js"></script>
 
     <style>
+        :root {
+            --bg: #050b14;
+            --panel: rgba(13, 25, 42, 0.82);
+            --panel-light: #101f33;
+            --border: rgba(125, 164, 196, 0.15);
+            --teal: #38d6c2;
+            --blue: #579dff;
+            --purple: #9a7bff;
+            --text: #edf6ff;
+            --muted: #8499b1;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            background: #0b1422;
-            color: #f1f5f9;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
+        html {
+            scroll-behavior: smooth;
         }
 
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -2;
+            background:
+                radial-gradient(ellipse at 15% 10%, rgba(28, 174, 170, 0.12), transparent 35%),
+                radial-gradient(ellipse at 90% 25%, rgba(79, 111, 222, 0.12), transparent 35%),
+                radial-gradient(ellipse at 50% 100%, rgba(67, 114, 180, 0.09), transparent 40%);
+        }
+
+        /* Background grid */
+
+        .background-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.15;
+            background-image:
+                linear-gradient(rgba(113, 160, 195, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(113, 160, 195, 0.08) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to bottom, black, transparent 90%);
+        }
+
+        /* Navigation */
+
         header {
-            padding: 22px 6%;
-            border-bottom: 1px solid #26364b;
+            height: 76px;
+            padding: 0 7%;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: rgba(5, 11, 20, 0.78);
+            backdrop-filter: blur(22px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #42d6c5;
-        }
-
-        header a {
-            color: #b8c6d8;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 23px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: white;
             text-decoration: none;
         }
 
-        main {
-            max-width: 1400px;
-            margin: auto;
-            padding: 45px 5%;
+        .logo-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: #06151a;
+            background: linear-gradient(135deg, #38d6c2, #61aaff);
+            box-shadow: 0 0 25px rgba(56, 214, 194, 0.2);
         }
 
-        .heading {
-            margin-bottom: 30px;
+        .logo span {
+            color: var(--teal);
         }
 
-        .heading h1 {
-            font-size: 34px;
-            margin-bottom: 10px;
-        }
-
-        .heading p {
-            color: #91a3b8;
-            line-height: 1.6;
-        }
-
-        .search-box {
+        .nav-right {
             display: flex;
-            gap: 12px;
-            max-width: 650px;
-            margin-bottom: 35px;
+            align-items: center;
+            gap: 25px;
         }
 
-        .search-box input {
+        .nav-status {
+            color: #8da6b9;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            height: 7px;
+            width: 7px;
+            border-radius: 50%;
+            background: #38d6a0;
+            box-shadow: 0 0 12px #38d6a0;
+        }
+
+        .home-link {
+            color: #c6d6e8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            transition: 0.25s;
+        }
+
+        .home-link:hover {
+            color: var(--teal);
+            border-color: var(--teal);
+            background: rgba(56, 214, 194, 0.06);
+        }
+
+        /* Main content */
+
+        main {
+            max-width: 1500px;
+            margin: auto;
+            padding: 58px 6% 90px;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--teal);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            margin-bottom: 19px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 24px;
+            height: 1px;
+            background: var(--teal);
+        }
+
+        .page-heading h1 {
+            font-size: clamp(34px, 5vw, 54px);
+            font-weight: 800;
+            letter-spacing: -2.5px;
+            line-height: 1.12;
+            margin-bottom: 14px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #38d6c2, #63aaff 60%, #a58aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-heading p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* Search */
+
+        .search-panel {
+            max-width: 780px;
+            padding: 9px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(14, 28, 46, 0.85);
+            border: 1px solid rgba(89, 156, 189, 0.22);
+            border-radius: 14px;
+            box-shadow: 0 15px 55px rgba(0, 0, 0, 0.2);
+            margin-bottom: 42px;
+            transition: 0.3s;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .search-panel:focus-within {
+            border-color: rgba(56, 214, 194, 0.65);
+            box-shadow: 0 0 0 4px rgba(56, 214, 194, 0.06);
+        }
+
+        .search-icon {
+            color: var(--teal);
+            padding-left: 15px;
+            font-size: 17px;
+        }
+
+        .search-panel input {
             flex: 1;
             min-width: 0;
-            padding: 15px;
-            border: 1px solid #34465d;
-            border-radius: 8px;
-            background: #142237;
+            padding: 15px 8px;
+            border: none;
+            outline: none;
+            background: transparent;
             color: white;
-            font-size: 15px;
+            font-family: inherit;
+            font-size: 14px;
         }
 
-        .search-box button {
+        .search-panel input::placeholder {
+            color: #687e96;
+        }
+
+        .search-panel button {
             padding: 15px 24px;
             border: none;
-            border-radius: 8px;
-            background: #35cabb;
-            color: #071721;
-            font-weight: bold;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #38d6c2, #54b9dc);
+            color: #06151b;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
             cursor: pointer;
+            transition: 0.25s;
+            white-space: nowrap;
         }
+
+        .search-panel button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(56, 214, 194, 0.22);
+        }
+
+        .search-hint {
+            color: #657c94;
+            font-size: 11px;
+            margin-top: -29px;
+            margin-bottom: 38px;
+            padding-left: 5px;
+        }
+
+        /* Result layout */
 
         .result-layout {
             display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 24px;
-            align-items: start;
-            width: 100%;
+            grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.45fr);
+            gap: 23px;
+            align-items: stretch;
+            animation: fadeUp 0.7s ease both;
         }
 
-        .data-panel,
-        .viewer-section {
-            background: #111f32;
-            border: 1px solid #293c53;
-            border-radius: 14px;
-            padding: 25px;
+        .panel {
             min-width: 0;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.17);
         }
 
-        .tag {
-            color: #42d6c5;
-            font-size: 12px;
-            font-weight: bold;
+        /* Protein information */
+
+        .data-panel {
+            padding: 27px;
+        }
+
+        .panel-label {
+            color: var(--teal);
+            font-size: 10px;
+            font-weight: 800;
             letter-spacing: 2px;
-            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 18px;
         }
 
-        h2 {
-            font-size: 23px;
-            margin-bottom: 15px;
+        .panel-label i {
+            font-size: 13px;
+        }
+
+        .data-panel h2,
+        .viewer-header h2 {
+            font-size: 21px;
+            font-weight: 750;
+            letter-spacing: -0.6px;
+            margin-bottom: 13px;
         }
 
         .protein-title {
-            color: #b9c8d9;
-            line-height: 1.6;
-            margin-bottom: 25px;
+            color: #91a7bd;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+
+        .protein-id-box {
+            padding: 19px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            background:
+                linear-gradient(120deg, rgba(56, 214, 194, 0.12), rgba(79, 142, 221, 0.08));
+            border: 1px solid rgba(56, 214, 194, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .protein-id-box::after {
+            content: "PDB";
+            position: absolute;
+            right: 13px;
+            top: 7px;
+            font-size: 40px;
+            font-weight: 900;
+            color: rgba(56, 214, 194, 0.07);
+            letter-spacing: -3px;
+        }
+
+        .protein-id-box small {
+            color: #82a8b9;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .protein-id-box h3 {
+            font-size: 32px;
+            color: var(--teal);
+            letter-spacing: 2px;
+            margin-top: 7px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
         }
 
         .detail-card {
-            padding: 17px;
-            background: #192a40;
-            border: 1px solid #30445d;
-            border-radius: 9px;
-            margin-bottom: 12px;
+            min-width: 0;
+            min-height: 91px;
+            padding: 15px;
+            background: rgba(23, 42, 64, 0.68);
+            border: 1px solid rgba(116, 157, 190, 0.12);
+            border-radius: 11px;
+            transition: 0.25s;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56, 214, 194, 0.35);
+            background: rgba(26, 49, 72, 0.9);
         }
 
         .detail-card p {
-            color: #8da2ba;
-            font-size: 11px;
-            letter-spacing: 1px;
-            margin-bottom: 9px;
+            color: #7890a9;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin-bottom: 10px;
         }
 
         .detail-card h3 {
-            font-size: 16px;
+            color: #e5f0fb;
+            font-size: 13px;
+            font-weight: 650;
+            line-height: 1.5;
             overflow-wrap: anywhere;
         }
 
         .source {
-            margin-top: 22px;
-            color: #9aacc1;
-            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 21px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            color: #8196ad;
+            font-size: 11px;
         }
 
         .source a {
-            color: #42d6c5;
+            color: var(--teal);
             text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
         }
 
-        .viewer-section > p {
-            color: #91a3b8;
-            font-size: 14px;
+        .source a:hover {
+            color: white;
+        }
+
+        /* 3D Viewer */
+
+        .viewer-section {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .viewer-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
             margin-bottom: 18px;
         }
 
-        /* Fixed-size 3D viewer */
+        .viewer-header h2 {
+            margin-bottom: 8px;
+        }
+
+        .viewer-header p {
+            color: #849ab1;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .viewer-badge {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 11px;
+            border: 1px solid rgba(56, 214, 194, 0.2);
+            background: rgba(56, 214, 194, 0.07);
+            border-radius: 30px;
+            color: var(--teal);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .viewer-badge i {
+            font-size: 8px;
+        }
+
+        .viewer-frame {
+            flex: 1;
+            min-height: 550px;
+            padding: 5px;
+            border: 1px solid rgba(107, 152, 188, 0.16);
+            border-radius: 13px;
+            background:
+                radial-gradient(ellipse at center, rgba(29, 58, 80, 0.35), transparent 70%),
+                #091421;
+            overflow: hidden;
+            position: relative;
+        }
+
         #myViewer {
             width: 100%;
-            height: 550px;
-            max-height: 550px;
+            height: 540px;
+            max-height: 540px;
             position: relative;
             overflow: hidden;
             border-radius: 9px;
-            background: #101b2b;
+            background: transparent;
         }
 
-        .message {
-            padding: 18px;
-            background: #192a40;
-            border: 1px solid #30445d;
-            border-radius: 9px;
-            color: #b9c8d9;
-            margin-bottom: 20px;
+        .viewer-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 17px;
+            color: #71879e;
+            font-size: 10px;
         }
 
-        @media (max-width: 850px) {
+        .viewer-footer span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .viewer-footer i {
+            color: var(--teal);
+        }
+
+        /* Empty state */
+
+        .empty-state {
+            padding: 65px 25px;
+            text-align: center;
+            border: 1px dashed rgba(106, 153, 184, 0.25);
+            border-radius: 19px;
+            background: rgba(13, 25, 42, 0.45);
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .empty-icon {
+            width: 76px;
+            height: 76px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            border: 1px solid rgba(56, 214, 194, 0.22);
+            background: rgba(56, 214, 194, 0.07);
+            color: var(--teal);
+            border-radius: 22px;
+            font-size: 29px;
+            box-shadow: 0 0 45px rgba(56, 214, 194, 0.08);
+        }
+
+        .empty-state h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            max-width: 440px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .empty-state strong {
+            color: var(--teal);
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 6%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #60758c;
+            font-size: 10px;
+        }
+
+        footer span {
+            color: var(--teal);
+        }
+
+        /* Animations */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1000px) {
+            main {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
             .result-layout {
                 grid-template-columns: 1fr;
             }
 
-            #myViewer {
-                height: 450px;
-                max-height: 450px;
-            }
-
-            .heading h1 {
-                font-size: 28px;
+            .detail-grid {
+                grid-template-columns: repeat(3, 1fr);
             }
         }
 
-        @media (max-width: 500px) {
-            .search-box {
-                flex-direction: column;
+        @media (max-width: 650px) {
+            header {
+                height: 67px;
+                padding: 0 5%;
             }
 
-            header {
-                padding: 18px 5%;
+            .nav-status {
+                display: none;
             }
 
             main {
-                padding: 30px 5%;
+                padding: 40px 5% 65px;
+            }
+
+            .page-heading h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .search-panel {
+                flex-wrap: wrap;
+            }
+
+            .search-panel input {
+                font-size: 12px;
+            }
+
+            .search-panel button {
+                padding: 14px 16px;
+            }
+
+            .data-panel,
+            .viewer-section {
+                padding: 19px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .viewer-frame {
+                min-height: 420px;
+            }
+
+            #myViewer {
+                height: 410px;
+                max-height: 410px;
+            }
+
+            .viewer-header {
+                flex-direction: column;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
             }
         }
+
+        @media (max-width: 380px) {
+            .logo {
+                font-size: 20px;
+            }
+
+            .home-link {
+                padding: 8px 11px;
+                font-size: 11px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+/* =================================
+   ADVANCED PROTEIN RESULTS ANIMATION
+================================= */
+
+/* Smooth entrance for result panels */
+.result-layout {
+    perspective: 1200px;
+}
+
+.data-panel {
+    animation: panelReveal 0.9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.viewer-section {
+    animation: viewerReveal 1s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay: .15s;
+}
+
+@keyframes panelReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-35px) rotateY(5deg);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes viewerReveal {
+    from {
+        opacity: 0;
+        transform: translateX(35px) scale(.97);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Animated information cards */
+.detail-card {
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: cardAppear .65s ease forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+.detail-card:nth-child(1) { --delay: .25s; }
+.detail-card:nth-child(2) { --delay: .35s; }
+.detail-card:nth-child(3) { --delay: .45s; }
+.detail-card:nth-child(4) { --delay: .55s; }
+.detail-card:nth-child(5) { --delay: .65s; }
+.detail-card:nth-child(6) { --delay: .75s; }
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.detail-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(56, 214, 194, .09),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .65s ease;
+}
+
+.detail-card:hover::before {
+    left: 150%;
+}
+
+.detail-card:hover {
+    transform: translateY(-5px) scale(1.025);
+    box-shadow: 0 12px 30px rgba(56, 214, 194, .08);
+}
+
+/* Animated protein identifier */
+.protein-id-box {
+    animation: idGlow 4s ease-in-out infinite;
+}
+
+@keyframes idGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(56, 214, 194, 0);
+    }
+    50% {
+        box-shadow: 0 0 28px rgba(56, 214, 194, .13);
+    }
+}
+
+/* 3D viewer glowing frame */
+.viewer-frame {
+    isolation: isolate;
+    box-shadow:
+        inset 0 0 35px rgba(56, 214, 194, .035),
+        0 0 0 rgba(56, 214, 194, 0);
+    transition: box-shadow .4s ease, border-color .4s ease;
+}
+
+.viewer-frame:hover {
+    border-color: rgba(56, 214, 194, .5);
+    box-shadow:
+        inset 0 0 40px rgba(56, 214, 194, .06),
+        0 0 35px rgba(56, 214, 194, .08);
+}
+
+/* Scanner light around viewer */
+.viewer-frame::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    top: -30%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(56, 214, 194, .7),
+        rgba(87, 157, 255, .7),
+        transparent
+    );
+    box-shadow: 0 0 18px rgba(56, 214, 194, .35);
+    animation: scannerMove 7s linear infinite;
+}
+
+@keyframes scannerMove {
+    0% {
+        top: -2%;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        top: 102%;
+        opacity: 0;
+    }
+}
+
+/* Viewer status pulse */
+.viewer-badge i {
+    animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 5px var(--teal);
+    }
+    50% {
+        opacity: .35;
+        text-shadow: 0 0 15px var(--teal);
+    }
+}
+
+/* Heading animation */
+.page-heading .gradient-text {
+    background-size: 200% auto;
+    animation: gradientFlow 5s linear infinite;
+}
+
+@keyframes gradientFlow {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Search button glow */
+.search-panel button {
+    position: relative;
+    overflow: hidden;
+}
+
+.search-panel button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: rgba(255,255,255,.22);
+    transform: skewX(-25deg);
+    transition: left .5s ease;
+}
+
+.search-panel button:hover::after {
+    left: 140%;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .result-layout *,
+    .page-heading .gradient-text {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .detail-card {
+        opacity: 1;
+    }
+}
+
     </style>
 </head>
 
 <body>
 
+<div class="background-grid"></div>
+
+<!-- NAVIGATION -->
 <header>
-    <div class="logo">DockHub.</div>
-    <a href="/">Home</a>
+    <a href="/" class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-dna"></i>
+        </div>
+        Dock<span>Hub.</span>
+    </a>
+
+    <div class="nav-right">
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            RESEARCH ENVIRONMENT
+        </div>
+
+        <a href="/" class="home-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            &nbsp; Back to Home
+        </a>
+    </div>
 </header>
 
 <main>
 
-    <div class="heading">
-        <h1>Protein Explorer</h1>
-        <p>Search protein structures and explore their molecular architecture in 3D.</p>
-    </div>
+    <!-- PAGE INTRO -->
+    <section class="page-heading">
+        <div class="eyebrow">STRUCTURAL BIOINFORMATICS</div>
 
-    <form class="search-box" method="POST" action="/protein">
+        <h1>
+            Protein <span class="gradient-text">Explorer.</span>
+        </h1>
+
+        <p>
+            Explore the architecture of biological macromolecules.
+            Retrieve structural data from the Protein Data Bank and
+            interact with detailed 3D molecular structures.
+        </p>
+    </section>
+
+    <!-- SEARCH FORM -->
+    <form class="search-panel" method="POST" action="/protein">
+        <div class="search-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
         <input
             type="text"
             name="pdb_id"
-            placeholder="Enter PDB ID (Example: 1HSG)"
+            placeholder="Enter a 4-character PDB ID (e.g. 1HSG)"
             required
             maxlength="4"
+            pattern="[A-Za-z0-9]{4}"
+            title="Enter a valid 4-character PDB ID"
         >
-        <button type="submit">Search Protein</button>
+
+        <button type="submit">
+            <i class="fa-solid fa-atom"></i>
+            &nbsp; Explore Structure
+        </button>
     </form>
+
+    <div class="search-hint">
+        <i class="fa-solid fa-circle-info"></i>
+        &nbsp; Example: 1HSG — HIV-1 protease structure
+    </div>
 
     {% if protein %}
 
+    <!-- RESULTS -->
     <div class="result-layout">
 
         <!-- PROTEIN INFORMATION -->
+        <section class="panel data-panel">
 
-        <section class="data-panel">
-
-            <div class="tag">PROTEIN INFORMATION</div>
+            <div class="panel-label">
+                <i class="fa-solid fa-chart-pie"></i>
+                STRUCTURAL DATA
+            </div>
 
             <h2>Protein Overview</h2>
 
@@ -259,73 +1004,141 @@
                 {{ protein.title }}
             </p>
 
-            <div class="detail-card">
-                <p>PROTEIN ID</p>
+            <div class="protein-id-box">
+                <small>PROTEIN IDENTIFIER</small>
                 <h3>{{ protein.id }}</h3>
             </div>
 
-            <div class="detail-card">
-                <p>EXPERIMENTAL METHOD</p>
-                <h3>{{ protein.method }}</h3>
+            <div class="detail-grid">
+
+                <div class="detail-card">
+                    <p><i class="fa-solid fa-flask"></i> &nbsp; METHOD</p>
+                    <h3>{{ protein.method }}</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p><i class="fa-solid fa-crosshairs"></i> &nbsp; RESOLUTION</p>
+                    <h3>{{ protein.resolution }}</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p><i class="fa-solid fa-dna"></i> &nbsp; ORGANISM</p>
+                    <h3>{{ protein.organism }}</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p><i class="fa-solid fa-weight-hanging"></i> &nbsp; MOLECULAR WEIGHT</p>
+                    <h3>{{ protein.molecular_weight }}</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p><i class="fa-solid fa-link"></i> &nbsp; AMINO ACIDS</p>
+                    <h3>{{ protein.amino_acids }}</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p><i class="fa-solid fa-cubes"></i> &nbsp; CHAIN INSTANCES</p>
+                    <h3>{{ protein.chains }}</h3>
+                </div>
+
             </div>
-
-            <div class="detail-card">
-                <p>RESOLUTION</p>
-                <h3>{{ protein.resolution }}</h3>
-            </div>
-
-<div class="detail-card">
-    <p>ORGANISM</p>
-    <h3>{{ protein.organism }}</h3>
-</div>
-
-<div class="detail-card">
-    <p>MOLECULAR WEIGHT</p>
-    <h3>{{ protein.molecular_weight }}</h3>
-</div>
-
-<div class="detail-card">
-    <p>AMINO ACIDS</p>
-    <h3>{{ protein.amino_acids }}</h3>
-</div>
-
-<div class="detail-card">
-    <p>CHAIN INSTANCES</p>
-    <h3>{{ protein.chains }}</h3>
-</div>
-
 
             <div class="source">
-                Source:
+                <span>
+                    <i class="fa-solid fa-database"></i>
+                    Data source: RCSB PDB
+                </span>
+
                 <a href="https://www.rcsb.org/structure/{{ protein.id }}"
-                   target="_blank">
-                    View on RCSB ↗
+                   target="_blank" rel="noopener noreferrer">
+                    Open PDB Entry
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
 
         </section>
 
-        <!-- 3D STRUCTURE -->
+        <!-- 3D STRUCTURE VIEWER -->
+        <section class="panel viewer-section">
 
-        <section class="viewer-section">
+            <div class="viewer-header">
+                <div>
+                    <div class="panel-label">
+                        <i class="fa-solid fa-cube"></i>
+                        MOLECULAR VISUALIZATION
+                    </div>
 
-            <h2>3D Structure</h2>
-            <p>Rotate, zoom and explore the molecular structure.</p>
+                    <h2>3D Protein Structure</h2>
 
-            <div id="myViewer">
-                <div style="padding:20px;color:#b9c8d9">
-                    Loading protein structure...
+                    <p>
+                        Rotate, zoom and inspect the molecular architecture
+                        using the interactive structure viewer.
+                    </p>
                 </div>
+
+                <div class="viewer-badge">
+                    <i class="fa-solid fa-circle"></i>
+                    LIVE 3D VIEW
+                </div>
+            </div>
+
+            <div class="viewer-frame">
+                <div id="myViewer">
+                    <div style="padding:20px;color:#b9c8d9">
+                        Loading protein structure...
+                    </div>
+                </div>
+            </div>
+
+            <div class="viewer-footer">
+                <span>
+                    <i class="fa-solid fa-computer-mouse"></i>
+                    Drag to rotate
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    Scroll to zoom
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-database"></i>
+                    RCSB CIF structure
+                </span>
             </div>
 
         </section>
 
     </div>
 
+    {% else %}
+
+    <!-- EMPTY STATE -->
+    <section class="empty-state">
+        <div class="empty-icon">
+            <i class="fa-solid fa-dna"></i>
+        </div>
+
+        <h2>Ready to explore proteins?</h2>
+
+        <p>
+            Enter a <strong>PDB ID</strong> in the search field above
+            to retrieve structural information and visualize its
+            molecular architecture in an interactive 3D environment.
+        </p>
+    </section>
+
     {% endif %}
 
 </main>
 
+<footer>
+    <div>© 2026 <span>DockHub</span> — Molecular Discovery Platform</div>
+    <div>Powered by RCSB Protein Data Bank &amp; PDBe Molstar</div>
+</footer>
+
+
+<!-- MOLSTAR VIEWER INITIALIZATION -->
 {% if protein %}
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -349,9 +1162,9 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         expanded: false,
         bgColor: {
-            r: 16,
-            g: 27,
-            b: 43
+            r: 9,
+            g: 20,
+            b: 33
         }
     }).catch(function (error) {
         console.error("Protein viewer error:", error);
@@ -363,6 +1176,97 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 {% endif %}
+
+<script>
+/* Floating laboratory particles */
+(function () {
+    const canvas = document.createElement("canvas");
+    canvas.id = "molecularParticles";
+
+    Object.assign(canvas.style, {
+        position: "fixed",
+        inset: "0",
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        zIndex: "-1",
+        opacity: "0.5"
+    });
+
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let width = 0;
+    let height = 0;
+    let animationFrame;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        particles = Array.from(
+            { length: Math.min(65, Math.floor(width / 18)) },
+            () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 1.8 + .5,
+                vx: (Math.random() - .5) * .35,
+                vy: (Math.random() - .5) * .35
+            })
+        );
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach((p, i) => {
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(56, 214, 194, .65)";
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+                const q = particles[j];
+                const dx = p.x - q.x;
+                const dy = p.y - q.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 115) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.strokeStyle =
+                        `rgba(56, 214, 194, ${.12 * (1 - distance / 115)})`;
+                    ctx.lineWidth = .7;
+                    ctx.stroke();
+                }
+            }
+        });
+
+        animationFrame = requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+
+    resize();
+    draw();
+})();
+</script>
+</body>
 
 </body>
 </html>

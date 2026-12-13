@@ -1,423 +1,457 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DockHub | 3D Visualization</title>
+<title>DockHub | 3D Molecular Laboratory</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
 
 <style>
-:root {
-    --bg: #07131f;
-    --panel: #0e202d;
-    --accent: #38d6c2;
-    --text: #f2f7fa;
-    --muted: #91a4b3;
-    --border: rgba(255,255,255,.08);
+:root{
+    --bg:#030914;
+    --panel:rgba(11,25,42,.88);
+    --accent:#42f5d7;
+    --blue:#4a9dff;
+    --violet:#a78bfa;
+    --text:#f2f7fa;
+    --muted:#91a4b3;
+    --border:rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+#particleCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ambient{
+    position:fixed;width:550px;height:550px;border-radius:50%;
+    filter:blur(120px);opacity:.12;pointer-events:none;z-index:0;
+    animation:ambientMove 15s ease-in-out infinite alternate;
+}
+.ambient.one{background:#00d9c0;top:-250px;left:-180px}
+.ambient.two{background:#6545ff;right:-230px;bottom:-200px;animation-delay:-7s}
+@keyframes ambientMove{to{transform:translate(100px,80px) scale(1.25)}}
+
+nav,main,footer{position:relative;z-index:2}
+nav{
+    height:75px;padding:0 7%;display:flex;align-items:center;
+    justify-content:space-between;border-bottom:1px solid var(--border);
+    background:rgba(3,9,20,.8);backdrop-filter:blur(18px);
+    position:sticky;top:0;z-index:20;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;font-size:12px}
+nav a:hover{color:var(--accent)}
+
+main{width:92%;max-width:1550px;margin:42px auto 75px}
+.heading{margin-bottom:30px;animation:fadeUp .8s ease both}
+.eyebrow{
+    font-family:"Space Mono",monospace;font-size:10px;color:var(--accent);
+    font-weight:700;letter-spacing:2.5px;margin-bottom:14px;
+}
+h1{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin-bottom:12px}
+.heading p{color:var(--muted);font-size:13px;line-height:1.9;max-width:800px}
+
+.panel,.sidebar,.viewer-container{
+    background:var(--panel);backdrop-filter:blur(18px);
+    border:1px solid var(--border);box-shadow:0 15px 55px rgba(0,0,0,.18);
+}
+.panel{border-radius:15px;padding:24px;margin-bottom:22px;animation:fadeUp .8s ease both}
+.panel h2{font-size:16px;margin-bottom:9px}
+.sub{color:var(--muted);font-size:11px;line-height:1.8;margin-bottom:19px}
+
+.search-row{display:flex;gap:12px}
+.search-row input,.search-row select{
+    flex:1;min-width:0;background:rgba(3,12,24,.8);
+    border:1px solid rgba(255,255,255,.13);padding:14px;
+    border-radius:8px;color:white;font:13px Inter;outline:none;
+}
+.search-row input:focus,.search-row select:focus{border-color:var(--accent)}
+.search-row select option{background:#071722;color:white}
+
+button,select{font-family:Inter,sans-serif}
+.primary-btn{
+    border:none;background:linear-gradient(110deg,#42f5d7,#70caff);
+    color:#03111c;padding:13px 22px;border-radius:8px;
+    font-weight:800;font-size:12px;cursor:pointer;transition:.25s;
+}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 7px 25px rgba(66,245,215,.2)}
+
+.error{
+    background:rgba(255,91,91,.1);border:1px solid rgba(255,91,91,.3);
+    color:#ffaaaa;border-radius:9px;padding:14px;font-size:12px;
+    margin-bottom:18px;overflow-wrap:anywhere;
+}
+.mode-label{
+    display:inline-block;color:var(--accent);font-family:"Space Mono",monospace;
+    font-size:9px;letter-spacing:1.5px;margin-bottom:12px;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.workspace{
+    display:grid;grid-template-columns:245px minmax(0,1fr) 245px;
+    gap:17px;align-items:start;
+}
+.sidebar{
+    border-radius:14px;padding:20px;animation:fadeUp .9s ease both;
+}
+.sidebar h3{font-size:13px;margin-bottom:20px}
+.control-group{margin-bottom:21px}
+.control-group label{
+    display:block;color:#c4d0d8;font-size:9px;font-weight:800;
+    margin-bottom:9px;letter-spacing:1px;font-family:"Space Mono",monospace;
+}
+.control-group select{
+    width:100%;padding:11px;background:#071722;color:white;
+    border:1px solid var(--border);border-radius:7px;font-size:11px;outline:none;
+}
+.control-group select:focus{border-color:var(--accent)}
+.control-btn{
+    width:100%;border:1px solid var(--border);
+    background:rgba(16,36,50,.65);color:#c4d0d8;
+    padding:11px;border-radius:7px;cursor:pointer;font-size:10px;
+    margin-bottom:9px;transition:.25s;
+}
+.control-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateX(2px)}
+
+.viewer-container{
+    border-radius:14px;overflow:hidden;min-width:0;animation:fadeUp 1s ease both;
+}
+.viewer-top{
+    padding:15px 17px;display:flex;align-items:center;
+    justify-content:space-between;border-bottom:1px solid var(--border);
+    gap:10px;flex-wrap:wrap;background:rgba(3,12,24,.75);
+}
+.viewer-top span{
+    color:var(--accent);font-family:"Space Mono",monospace;
+    font-size:9px;letter-spacing:1px;
+}
+.viewer-actions{display:flex;gap:8px}
+.viewer-actions button{
+    background:#102432;border:1px solid var(--border);
+    color:#d0dce3;padding:8px 11px;border-radius:6px;
+    cursor:pointer;font-size:10px;
+}
+.viewer-actions button:hover{color:var(--accent);border-color:var(--accent)}
+#viewer{
+    width:100%;height:650px;position:relative;
+    background:radial-gradient(ellipse at center,rgba(20,43,65,.9),#050d18 68%,#02060d 100%);
+}
+.viewer-bottom{
+    padding:12px 16px;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;flex-wrap:wrap;
+    gap:10px;background:rgba(3,12,24,.75);
+}
+.viewer-bottom span{color:var(--muted);font-size:9px}
+
+.info-item{padding:13px 0;border-bottom:1px solid var(--border)}
+.info-item:last-child{border-bottom:none}
+.info-item span{display:block;color:var(--muted);font-size:9px;margin-bottom:7px;letter-spacing:.5px}
+.info-item strong{font-size:12px;color:var(--accent);overflow-wrap:anywhere}
+.protein-title{font-size:11px;line-height:1.8;color:#d9e5eb;margin-bottom:15px;overflow-wrap:anywhere}
+.badge{
+    display:inline-block;background:rgba(56,214,194,.1);color:var(--accent);
+    padding:6px 10px;border-radius:20px;font-size:9px;margin-bottom:13px;
+    border:1px solid rgba(56,214,194,.16);
+}
+.notice{color:#8194a3;font-size:9px;line-height:1.9;margin-top:20px}
+.empty{
+    min-height:250px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:30px;color:var(--muted);font-size:12px;line-height:1.8;
+}
+footer{
+    padding:25px;text-align:center;color:#657b8b;
+    border-top:1px solid var(--border);font-size:10px;
+    background:rgba(3,9,20,.55);
+}
+footer span{color:var(--accent)}
+.viewer-container:fullscreen{background:#030912;border-radius:0;border:none}
+.viewer-container:fullscreen #viewer{height:calc(100vh - 100px)}
+
+/* RESULTS DASHBOARD */
+
+.interaction-section{margin-top:23px}
+.interaction-section h2{font-size:17px;margin-bottom:8px}
+.interaction-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    margin-top:20px;
+}
+.stat-card{
+    padding:19px;
+    border:1px solid var(--border);
+    background:rgba(9,25,40,.75);
+    border-radius:10px;
+    position:relative;
+    overflow:hidden;
+    transition:.35s;
+}
+.stat-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(66,245,215,.4);
+    box-shadow:0 8px 30px rgba(66,245,215,.08);
+}
+.stat-card::after{
+    content:"";
+    position:absolute;
+    width:100px;height:100px;
+    border-radius:50%;
+    background:rgba(66,245,215,.07);
+    filter:blur(25px);
+    right:-45px;top:-45px;
+    pointer-events:none;
+}
+.stat-card span{
+    display:block;color:var(--muted);
+    font-size:9px;letter-spacing:.7px;margin-bottom:10px;
+}
+.stat-card strong{
+    display:inline-block;
+    font-size:25px;color:var(--accent);
+    overflow-wrap:anywhere;
+    animation:numberReveal 1s ease both;
+}
+.stat-card small{
+    display:block;color:var(--muted);
+    font-size:9px;margin-top:7px;line-height:1.6;
+}
+@keyframes numberReveal{
+    from{opacity:0;transform:translateY(12px);filter:blur(5px)}
+    to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
 
-body {
-    font-family: Inter, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
+.analysis-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.analysis-tag{
+    color:var(--accent);
+    border:1px solid rgba(66,245,215,.2);
+    background:rgba(66,245,215,.07);
+    border-radius:20px;
+    padding:7px 11px;
+    font-family:"Space Mono",monospace;
+    font-size:9px;
+    letter-spacing:1px;
+}
+.analysis-intro{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+    margin:12px 0 18px;
+}
+.metric-label{
+    font-family:"Space Mono",monospace;
+    letter-spacing:1px;
+}
+.residue-count{
+    display:inline-block;
+    border:1px solid rgba(66,245,215,.18);
+    background:rgba(66,245,215,.07);
+    color:var(--accent);
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:9px;
+    font-family:"Space Mono",monospace;
+}
+.interaction-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:12px 8px;
+    border-bottom:1px solid var(--border);
+    font-size:11px;
+    border-radius:6px;
+    transition:background .25s,padding .25s;
+}
+.interaction-row:hover{
+    background:rgba(66,245,215,.045);
+    padding-left:14px;
+}
+.interaction-row:last-child{border-bottom:0}
+.interaction-row span{color:#c5d4dd}
+.interaction-row strong{
+    color:var(--accent);
+    font-family:"Space Mono",monospace;
+    font-size:10px;
+}
+.interaction-row strong small{
+    font-size:9px;
+    font-weight:400;
+}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.interaction-bar{
+    width:100%;height:5px;
+    border-radius:10px;
+    background:rgba(255,255,255,.07);
+    margin-top:8px;overflow:hidden;
+}
+.interaction-bar-fill{
+    height:100%;
+    width:0;
+    border-radius:10px;
+    transition:width 1.3s cubic-bezier(.2,.8,.2,1);
+    box-shadow:0 0 12px currentColor;
+}
+.residue-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+    font-size:10px;
+}
+.residue-table th,.residue-table td{
+    padding:13px 10px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+}
+.residue-table th{
+    color:var(--muted);
+    font-family:"Space Mono",monospace;
+    font-size:9px;
+}
+.residue-table td{color:#d7e4eb}
+.residue-table td:last-child{color:var(--accent)}
+.residue-table tbody tr{
+    transition:background .25s;
+    animation:rowReveal .55s ease both;
+}
+.residue-table tbody tr:hover{background:rgba(66,245,215,.055)}
+.residue-table tbody tr:hover td{color:#42f5d7}
+@keyframes rowReveal{
+    from{opacity:0;transform:translateX(-12px)}
+    to{opacity:1;transform:translateX(0)}
+}
+.table-wrap{overflow-x:auto}
+.scientific-note{
+    padding:15px;
+    border-left:2px solid var(--violet);
+    background:rgba(167,139,250,.06);
+    color:#aebdca;
+    font-size:10px;
+    line-height:1.9;
+    margin-top:22px;
+    border-radius:0 8px 8px 0;
+}
+.scientific-note strong{color:#d7caff}
+
+.toggle-list{display:grid;gap:10px}
+.interaction-toggle{
+    display:flex;align-items:center;gap:9px;
+    color:#cbd8df;font-size:10px;cursor:pointer;
+}
+.interaction-toggle input{accent-color:#42f5d7}
+.interaction-toggle .dot{flex-shrink:0}
+
+.panel,.sidebar,.viewer-container{
+    position:relative;
+    overflow:hidden;
+    transition:border-color .35s,box-shadow .35s,transform .35s;
+}
+.panel:hover,.sidebar:hover,.viewer-container:hover{
+    border-color:rgba(66,245,215,.25);
+    box-shadow:0 15px 55px rgba(0,0,0,.25),0 0 25px rgba(66,245,215,.045);
+}
+.panel::before,.sidebar::before{
+    content:"";
+    position:absolute;top:0;left:-120%;
+    width:60%;height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    animation:panelScan 8s linear infinite;
+    pointer-events:none;
+}
+@keyframes panelScan{
+    0%{left:-120%}
+    100%{left:150%}
+}
+.heading h1{
+    background:linear-gradient(100deg,#fff 15%,#42f5d7 50%,#8bbcff 85%);
+    background-size:200% auto;
+    color:transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
+    animation:titleShimmer 6s linear infinite;
+}
+@keyframes titleShimmer{to{background-position:200% center}}
+
+.viewer-container{box-shadow:0 0 35px rgba(66,245,215,.035)}
+.viewer-top span::before{
+    content:"";
+    display:inline-block;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:#42f5d7;
+    margin-right:9px;
+    box-shadow:0 0 12px #42f5d7;
+    animation:statusPulse 1.8s infinite;
+}
+@keyframes statusPulse{
+    50%{opacity:.35;box-shadow:0 0 3px #42f5d7}
 }
 
-nav {
-    height: 75px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
+#viewer::after{
+    content:"";
+    position:absolute;inset:0;
+    pointer-events:none;
+    background:linear-gradient(
+        transparent 49.8%,
+        rgba(66,245,215,.035) 50%,
+        transparent 50.2%
+    );
+    background-size:100% 8px;
+    opacity:.35;
 }
 
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: var(--accent);
-}
-
-nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-}
-
-nav a:hover {
-    color: var(--accent);
-}
-
-main {
-    width: 92%;
-    max-width: 1450px;
-    margin: 38px auto 70px;
-}
-
-.heading {
-    margin-bottom: 28px;
-}
-
-.eyebrow {
-    font-size: 10px;
-    color: var(--accent);
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-h1 {
-    font-size: clamp(30px,4vw,43px);
-    letter-spacing: -1.5px;
-    margin-bottom: 12px;
-}
-
-.heading p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-    max-width: 750px;
-}
-
-.panel {
-    background: linear-gradient(145deg,#102432,#0b1b28);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 23px;
-    margin-bottom: 20px;
-}
-
-.panel h2 {
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.sub {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.8;
-    margin-bottom: 19px;
-}
-
-.search-row {
-    display: flex;
-    gap: 12px;
-}
-
-.search-row input {
-    flex: 1;
-    min-width: 0;
-    background: #071722;
-    border: 1px solid rgba(255,255,255,.13);
-    padding: 14px;
-    border-radius: 8px;
-    color: white;
-    font: 13px Inter;
-    outline: none;
-}
-
-.search-row input:focus {
-    border-color: var(--accent);
-}
-
-button, select {
-    font-family: Inter, sans-serif;
-}
-
-.primary-btn {
-    border: none;
-    background: var(--accent);
-    color: #07131f;
-    padding: 13px 20px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.primary-btn:hover {
-    background: #72eadc;
-}
-
-.error {
-    background: rgba(255,91,91,.1);
-    border: 1px solid rgba(255,91,91,.3);
-    color: #ffaaaa;
-    border-radius: 9px;
-    padding: 14px;
-    font-size: 12px;
-    margin-bottom: 18px;
-    overflow-wrap: anywhere;
-}
-
-.workspace {
-    display: grid;
-    grid-template-columns: 250px minmax(0,1fr) 250px;
-    gap: 17px;
-    align-items: start;
-}
-
-.sidebar {
-    background: linear-gradient(145deg,#102432,#0b1b28);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 20px;
-}
-
-.sidebar h3 {
-    font-size: 13px;
-    margin-bottom: 19px;
-}
-
-.control-group {
-    margin-bottom: 20px;
-}
-
-.control-group label {
-    display: block;
-    color: #c4d0d8;
-    font-size: 10px;
-    font-weight: 700;
-    margin-bottom: 9px;
-    letter-spacing: .4px;
-}
-
-.control-group select {
-    width: 100%;
-    padding: 11px;
-    background: #071722;
-    color: white;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-size: 11px;
-    outline: none;
-}
-
-.control-group select:focus {
-    border-color: var(--accent);
-}
-
-.control-btn {
-    width: 100%;
-    border: 1px solid var(--border);
-    background: #102432;
-    color: #c4d0d8;
-    padding: 11px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 11px;
-    margin-bottom: 9px;
-}
-
-.control-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-.viewer-container {
-    background: #030912;
-    border: 1px solid rgba(100,160,190,.17);
-    border-radius: 13px;
-    overflow: hidden;
-    min-width: 0;
-    box-shadow: 0 12px 45px rgba(0,0,0,.2);
-}
-
-.viewer-top {
-    padding: 15px 17px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    gap: 10px;
-    flex-wrap: wrap;
-    background: #07131f;
-}
-
-.viewer-top span {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.viewer-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.viewer-actions button {
-    background: #102432;
-    border: 1px solid var(--border);
-    color: #d0dce3;
-    padding: 8px 11px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 10px;
-}
-
-.viewer-actions button:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-}
-
-#viewer {
-    width: 100%;
-    height: 650px;
-    position: relative;
-    background:
-        radial-gradient(ellipse at center, #101c2b 0%, #050d18 65%, #02060d 100%);
-}
-
-.viewer-bottom {
-    padding: 12px 16px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    background: #07131f;
-}
-
-.viewer-bottom span {
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.info-item {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.info-item:last-child {
-    border-bottom: none;
-}
-
-.info-item span {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-bottom: 7px;
-}
-
-.info-item strong {
-    font-size: 13px;
-    color: var(--accent);
-    overflow-wrap: anywhere;
-}
-
-.protein-title {
-    font-size: 12px;
-    line-height: 1.7;
-    color: #d9e5eb;
-    margin-bottom: 15px;
-    overflow-wrap: anywhere;
-}
-
-.badge {
-    display: inline-block;
-    background: rgba(56,214,194,.1);
-    color: var(--accent);
-    padding: 6px 9px;
-    border-radius: 20px;
-    font-size: 9px;
-    margin-bottom: 13px;
-}
-
-.notice {
-    color: #8194a3;
-    font-size: 10px;
-    line-height: 1.8;
-    margin-top: 20px;
-}
-
-.empty {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 30px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-footer {
-    padding: 25px;
-    text-align: center;
-    color: #657b8b;
-    border-top: 1px solid var(--border);
-    font-size: 10px;
-}
-
-footer span {
-    color: var(--accent);
-}
-
-.viewer-container:fullscreen {
-    background: #030912;
-    border-radius: 0;
-}
-
-.viewer-container:fullscreen #viewer {
-    height: calc(100vh - 100px);
-}
-
-@media(max-width:1100px) {
-    .workspace {
-        grid-template-columns: 220px minmax(0,1fr);
+@media(prefers-reduced-motion:reduce){
+    .heading h1,.panel::before,.sidebar::before,
+    .viewer-top span::before{
+        animation:none!important;
     }
-
-    .right-sidebar {
-        grid-column: 1 / -1;
-    }
 }
-
-@media(max-width:700px) {
-    nav {
-        padding: 0 5%;
-    }
-
-    main {
-        width: 94%;
-        margin-top: 28px;
-    }
-
-    .workspace {
-        grid-template-columns: 1fr;
-    }
-
-    .right-sidebar {
-        grid-column: auto;
-    }
-
-    #viewer {
-        height: 430px;
-    }
-
-    .search-row {
-        flex-direction: column;
-    }
-
-    .primary-btn {
-        width: 100%;
+@media(max-width:1100px){
+    .workspace{grid-template-columns:220px minmax(0,1fr)}
+    .right-sidebar{grid-column:1/-1}
+}
+@media(max-width:700px){
+    nav{padding:0 5%}
+    main{width:94%;margin-top:28px}
+    .workspace{grid-template-columns:1fr}
+    .right-sidebar{grid-column:auto}
+    #viewer{height:430px}
+    .search-row{flex-direction:column}
+    .primary-btn{width:100%}
+    .panel{padding:19px}
+    .interaction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .analysis-tag{margin-top:5px}
+}
+@media(max-width:420px){
+    .interaction-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
     }
 }
 </style>
 </head>
 
 <body>
+
+<canvas id="particleCanvas"></canvas>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
 
 <nav>
     <div class="logo">Dock<span>Hub</span></div>
@@ -427,12 +461,12 @@ footer span {
 <main>
 
 <div class="heading">
-    <div class="eyebrow">MOLECULAR STRUCTURE EXPLORER</div>
+    <div class="eyebrow">MOLECULAR STRUCTURE EXPLORER / 3D LAB</div>
     <h1>3D Visualization</h1>
     <p>
-        Explore molecular structures in an interactive three-dimensional
-        environment. Inspect protein chains, change rendering styles
-        and understand molecular architecture.
+        Explore protein structures and molecular docking results in an
+        interactive three-dimensional environment. Inspect molecular
+        architecture and predicted protein–ligand interactions.
     </p>
 </div>
 
@@ -441,6 +475,7 @@ footer span {
 {% endif %}
 
 <section class="panel">
+    <div class="mode-label">MODE 01 / PDB EXPLORER</div>
     <h2>Search Protein Structure</h2>
     <p class="sub">
         Enter a four-character PDB ID to retrieve its molecular structure
@@ -448,19 +483,45 @@ footer span {
     </p>
 
     <form method="POST" action="/visualization" class="search-row">
-        <input
-            type="text"
-            name="pdb_id"
+        <input type="text" name="pdb_id"
             placeholder="Enter PDB ID (e.g. 1HSG)"
-            maxlength="4"
-            pattern="[A-Za-z0-9]{4}"
-            value="{{ protein.id if protein else request.form.get('pdb_id','') }}"
-            required
-        >
-        <button class="primary-btn" type="submit">
-            Load Structure →
-        </button>
+            maxlength="4" pattern="[A-Za-z0-9]{4}"
+            value="{{ protein.id if protein and not docking else request.form.get('pdb_id','') }}"
+            required>
+        <button class="primary-btn" type="submit">Load Structure →</button>
     </form>
+</section>
+
+<section class="panel">
+    <div class="mode-label">MODE 02 / DOCKING INTERACTION EXPLORER</div>
+    <h2>Explore Saved Docking Results</h2>
+    <p class="sub">
+        Select a previously completed docking job to load the exact protein
+        structure and docked ligand pose, then inspect predicted interactions.
+    </p>
+
+    {% if docking_jobs %}
+    <div class="search-row">
+        <select id="dockingJobSelect" aria-label="Select saved docking job">
+            <option value="">Choose a saved docking result...</option>
+            {% for job in docking_jobs %}
+            <option value="{{ job.job_id }}"
+                {% if docking and docking.job_id == job.job_id %}selected{% endif %}>
+                {{ job.compound }} · {{ job.pdb_id }} · Affinity: {{ job.affinity }} kcal/mol
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="button" class="primary-btn" id="loadDockingButton">
+            Load Docking →
+        </button>
+    </div>
+    {% else %}
+    <p class="sub" style="margin-bottom:0">
+        No saved docking jobs were found. Complete a molecular docking run
+        first, then return here to explore its interactions.
+    </p>
+    {% endif %}
 </section>
 
 {% if protein %}
@@ -469,6 +530,59 @@ footer span {
 
 <aside class="sidebar">
     <h3>Visualization Controls</h3>
+
+    {% if docking %}
+
+    <div class="control-group">
+        <label>DISPLAY OPTIONS</label>
+        <button type="button" class="control-btn" id="proteinToggle">Hide Protein</button>
+        <button type="button" class="control-btn" id="ligandToggle">Hide Ligand</button>
+        <button type="button" class="control-btn" id="residueToggle">Toggle Pocket Highlight</button>
+    </div>
+
+    <div class="control-group">
+        <label>PREDICTED INTERACTIONS</label>
+
+        <div class="toggle-list">
+            <label class="interaction-toggle">
+                <input type="checkbox" class="interaction-filter" value="hydrogen_bond" checked>
+                <i class="dot" style="background:#42f5d7"></i>
+                Hydrogen bonds
+            </label>
+
+            <label class="interaction-toggle">
+                <input type="checkbox" class="interaction-filter" value="hydrophobic" checked>
+                <i class="dot" style="background:#f5c451"></i>
+                Hydrophobic contacts
+            </label>
+
+            <label class="interaction-toggle">
+                <input type="checkbox" class="interaction-filter" value="salt_bridge" checked>
+                <i class="dot" style="background:#a78bfa"></i>
+                Salt bridges
+            </label>
+
+            <label class="interaction-toggle">
+                <input type="checkbox" class="interaction-filter" value="halogen_contact" checked>
+                <i class="dot" style="background:#ff8b61"></i>
+                Halogen contacts
+            </label>
+
+            <label class="interaction-toggle">
+                <input type="checkbox" class="interaction-filter" value="metal_coordination" checked>
+                <i class="dot" style="background:#4a9dff"></i>
+                Metal coordination
+            </label>
+
+            <label class="interaction-toggle">
+                <input type="checkbox" class="interaction-filter" value="other" checked>
+                <i class="dot" style="background:#a9bac6"></i>
+                Other contacts
+            </label>
+        </div>
+    </div>
+
+    {% else %}
 
     <div class="control-group">
         <label>REPRESENTATION STYLE</label>
@@ -501,57 +615,246 @@ footer span {
 
     <div class="control-group">
         <label>DISPLAY OPTIONS</label>
-        <button type="button" class="control-btn" id="waterToggle">
-            Hide Water
-        </button>
-        <button type="button" class="control-btn" id="ligandToggle">
-            Hide Non-Protein Atoms
-        </button>
-        <button type="button" class="control-btn" id="labelsToggle">
-            Toggle Chain Labels
-        </button>
+        <button type="button" class="control-btn" id="waterToggle">Hide Water</button>
+        <button type="button" class="control-btn" id="ligandToggle">Hide Non-Protein Atoms</button>
+        <button type="button" class="control-btn" id="labelsToggle">Toggle Chain Labels</button>
     </div>
+
+    {% endif %}
 
     <div class="control-group">
         <label>VIEW CONTROLS</label>
-        <button type="button" class="control-btn" id="resetButton">
-            Reset Camera
-        </button>
-        <button type="button" class="control-btn" id="centerButton">
-            Center Structure
-        </button>
-        <button type="button" class="control-btn" id="fullscreenButton">
-            Fullscreen Viewer
-        </button>
+        <button type="button" class="control-btn" id="resetButton">Reset Camera</button>
+        <button type="button" class="control-btn" id="centerButton">Center Structure</button>
+        <button type="button" class="control-btn" id="fullscreenButton">Fullscreen Viewer</button>
     </div>
 
     <div class="notice">
         Drag to rotate the molecule. Scroll to zoom in and out.
+        Background particles react to your mouse movement.
     </div>
 </aside>
 
-<section class="viewer-container" id="viewerContainer">
+<section>
 
-    <div class="viewer-top">
-        <span>INTERACTIVE MOLECULAR VIEWER</span>
-        <div class="viewer-actions">
-            <button type="button" id="zoomIn">Zoom +</button>
-            <button type="button" id="zoomOut">Zoom −</button>
+    <section class="viewer-container" id="viewerContainer">
+
+        <div class="viewer-top">
+            <span>INTERACTIVE MOLECULAR VIEWER</span>
+
+            <div class="viewer-actions">
+                <button type="button" id="zoomIn">Zoom +</button>
+                <button type="button" id="zoomOut">Zoom −</button>
+            </div>
         </div>
-    </div>
 
-    <div id="viewer"></div>
+        <div id="viewer"></div>
 
-    <div class="viewer-bottom">
-        <span>Drag to rotate · Scroll to zoom</span>
-        <span id="viewerStatus">Initializing viewer...</span>
-    </div>
+        <div class="viewer-bottom">
+            <span>Drag to rotate · Scroll to zoom</span>
+            <span id="viewerStatus">Initializing viewer...</span>
+        </div>
+
+    </section>
+
+    {% if docking %}
+
+    <!-- UPDATED DOCKING RESULTS DASHBOARD -->
+
+    <section class="panel interaction-section">
+
+        <div class="analysis-heading">
+            <div>
+                <div class="mode-label">DOCKING ANALYSIS / RESULTS</div>
+                <h2>Molecular Interaction Dashboard</h2>
+            </div>
+
+            <span class="analysis-tag">COMPUTATIONAL ANALYSIS</span>
+        </div>
+
+        <p class="analysis-intro">
+            Explore the predicted protein–ligand complex through docking
+            affinity, interaction distribution and binding-pocket residue analysis.
+        </p>
+
+        {% set total = docking.interactions.total_interactions|default(0)|int %}
+        {% set counts = docking.interactions.counts %}
+        {% set residues = docking.interactions.residue_contacts|default([]) %}
+
+        <!-- KEY METRICS -->
+
+        <div class="interaction-grid">
+
+            <div class="stat-card">
+                <span class="metric-label">BINDING AFFINITY</span>
+                <strong>{{ docking.best_affinity }}</strong>
+                <small>kcal/mol · Predicted Vina score</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="metric-label">TOTAL CONTACTS</span>
+                <strong>{{ total }}</strong>
+                <small>Detected atom-pair contacts</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="metric-label">POCKET RESIDUES</span>
+                <strong>{{ residues|length }}</strong>
+                <small>Residues identified near ligand</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="metric-label">HYDROGEN BONDS</span>
+                <strong>{{ counts.hydrogen_bond|default(0) }}</strong>
+                <small>Predicted hydrogen-bond contacts</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="metric-label">HYDROPHOBIC CONTACTS</span>
+                <strong>{{ counts.hydrophobic|default(0) }}</strong>
+                <small>Predicted hydrophobic contacts</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="metric-label">DOCKED COMPOUND</span>
+                <strong style="font-size:17px">{{ docking.compound }}</strong>
+                <small>Selected ligand</small>
+            </div>
+
+        </div>
+
+        <!-- INTERACTION DISTRIBUTION -->
+
+        <div style="margin-top:32px">
+
+            <div class="analysis-heading">
+                <h2 style="font-size:15px">Interaction Distribution</h2>
+                <span class="residue-count">{{ total }} TOTAL CONTACTS</span>
+            </div>
+
+            {% set interaction_types = [
+                ('Hydrogen bonds','hydrogen_bond','#42f5d7'),
+                ('Hydrophobic contacts','hydrophobic','#f5c451'),
+                ('Salt bridges','salt_bridge','#a78bfa'),
+                ('Halogen contacts','halogen_contact','#ff8b61'),
+                ('Metal coordination','metal_coordination','#4a9dff'),
+                ('Other contacts','other','#a9bac6')
+            ] %}
+
+            {% for label,key,color in interaction_types %}
+
+                {% set count = counts[key]|default(0)|int %}
+                {% set percentage = (count * 100 / total)|round|int if total > 0 else 0 %}
+
+                <div style="margin-top:18px">
+
+                    <div class="interaction-row">
+                        <span>
+                            <i class="dot" style="background:{{ color }};margin-right:8px"></i>
+                            {{ label }}
+                        </span>
+
+                        <strong>
+                            {{ count }}
+                            <small style="color:var(--muted)">({{ percentage }}%)</small>
+                        </strong>
+                    </div>
+
+                    <div class="interaction-bar">
+                        <div class="interaction-bar-fill"
+                             data-width="{{ percentage }}"
+                             style="background:{{ color }};color:{{ color }}">
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- BINDING POCKET RESIDUES -->
+
+        <div style="margin-top:35px">
+
+            <div class="analysis-heading">
+                <h2 style="font-size:15px">Binding Pocket Residues</h2>
+                <span class="residue-count">{{ residues|length }} RESIDUES</span>
+            </div>
+
+            <p class="sub" style="margin-top:9px">
+                Protein residues identified near the docked ligand pose,
+                with their detected contacts and minimum distances.
+            </p>
+
+            <div class="table-wrap">
+
+                <table class="residue-table">
+
+                    <thead>
+                        <tr>
+                            <th>RESIDUE</th>
+                            <th>CHAIN</th>
+                            <th>NUMBER</th>
+                            <th>CONTACTS</th>
+                            <th>MIN DISTANCE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for residue in residues %}
+
+                        <tr>
+                            <td>{{ residue.residue }}</td>
+                            <td>{{ residue.chain }}</td>
+                            <td>{{ residue.residue_number }}</td>
+                            <td>{{ residue.contact_count }}</td>
+                            <td>{{ "%.2f"|format(residue.distance|float) }} Å</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5">No binding-pocket residues were returned.</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- SCIENTIFIC NOTE -->
+
+        <div class="scientific-note">
+            <strong>Scientific interpretation</strong><br>
+            The binding affinity shown is a computational scoring estimate
+            from AutoDock Vina, not an experimentally measured binding constant.
+            Interaction categories are predicted from distance-based analysis
+            and chemical heuristics. They do not independently establish
+            biological activity or experimental binding.
+        </div>
+
+    </section>
+
+    {% endif %}
+
 </section>
 
+<!-- STRUCTURE INFORMATION -->
+
 <aside class="sidebar right-sidebar">
+
     <h3>Structure Information</h3>
 
-    <div class="badge">PDB STRUCTURE</div>
+    <div class="badge">
+        {% if docking %}DOCKING STRUCTURE{% else %}PDB STRUCTURE{% endif %}
+    </div>
 
     <div class="protein-title">{{ protein.title }}</div>
 
@@ -585,9 +888,28 @@ footer span {
         <strong>{{ protein.resolution }}</strong>
     </div>
 
-    <div class="notice">
-        Structure information retrieved from the RCSB Protein Data Bank.
+    {% if docking %}
+
+    <div class="info-item">
+        <span>DOCKED COMPOUND</span>
+        <strong>{{ docking.compound }}</strong>
     </div>
+
+    <div class="info-item">
+        <span>JOB ID</span>
+        <strong style="font-size:9px">{{ docking.job_id }}</strong>
+    </div>
+
+    {% endif %}
+
+    <div class="notice">
+        {% if docking %}
+        Protein and ligand structures loaded from this saved DockHub docking job.
+        {% else %}
+        Structure information retrieved from the RCSB Protein Data Bank.
+        {% endif %}
+    </div>
+
 </aside>
 
 </div>
@@ -595,19 +917,25 @@ footer span {
 {% else %}
 
 <section class="panel">
+
     <div style="text-align:center;padding:65px 15px">
+
         <div style="font-size:48px;margin-bottom:20px">🧬</div>
+
         <h2>Ready to explore?</h2>
+
         <p class="sub" style="margin:12px auto 0;max-width:450px">
-            Search a protein using its PDB identifier.
-            Your interactive 3D molecular structure will appear here.
+            Search a protein using its PDB identifier or select a saved
+            docking result to open the interaction explorer.
         </p>
+
     </div>
+
 </section>
 
 {% endif %}
 
-<a href="/" style="display:inline-block;color:#38d6c2;text-decoration:none;font-size:12px;margin-top:20px">
+<a href="/" style="display:inline-block;color:#42f5d7;text-decoration:none;font-size:12px;margin-top:20px">
     ← Return to DockHub
 </a>
 
@@ -617,469 +945,1035 @@ footer span {
     © 2026 <span>DockHub</span> · Molecular Discovery Platform
 </footer>
 
-{% if protein %}
 <script>
-(function() {
 
-    const viewerElement = document.getElementById("viewer");
-    const viewerContainer = document.getElementById("viewerContainer");
-    const status = document.getElementById("viewerStatus");
+/* =========================================
+   BACKGROUND PARTICLES
+========================================= */
 
-    const styleSelect = document.getElementById("styleSelect");
-    const colorSelect = document.getElementById("colorSelect");
-    const chainSelect = document.getElementById("chainSelect");
+(function(){
 
-    if (!window.$3Dmol) {
-        status.textContent = "3Dmol library failed to load";
-        return;
+    const canvas=document.getElementById("particleCanvas");
+    const ctx=canvas.getContext("2d");
+
+    let width,height,particles=[];
+    let mouse={x:-1000,y:-1000};
+
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function resize(){
+
+        const dpr=Math.min(window.devicePixelRatio||1,2);
+
+        width=window.innerWidth;
+        height=window.innerHeight;
+
+        canvas.width=width*dpr;
+        canvas.height=height*dpr;
+
+        canvas.style.width=width+"px";
+        canvas.style.height=height+"px";
+
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+
+        const count=Math.min(100,Math.max(35,Math.floor(width/15)));
+
+        particles=Array.from({length:count},()=>({
+
+            x:Math.random()*width,
+            y:Math.random()*height,
+
+            vx:(Math.random()-.5)*.45,
+            vy:(Math.random()-.5)*.45,
+
+            radius:Math.random()*2+1,
+            phase:Math.random()*6.28
+
+        }));
+
     }
 
-    const viewer = $3Dmol.createViewer(viewerElement, {
-        backgroundColor: "#030912",
-        antialias: true
+    function draw(){
+
+        ctx.clearRect(0,0,width,height);
+
+        particles.forEach((p,i)=>{
+
+            if(!reduced){
+
+                p.x+=p.vx;
+                p.y+=p.vy;
+                p.phase+=.012;
+
+                const dx=mouse.x-p.x;
+                const dy=mouse.y-p.y;
+                const d=Math.hypot(dx,dy);
+
+                if(d<150&&d>0){
+
+                    const f=(150-d)/150;
+
+                    p.x-=dx/d*f*.65;
+                    p.y-=dy/d*f*.65;
+
+                }
+
+                if(p.x<0||p.x>width)p.vx*=-1;
+                if(p.y<0||p.y>height)p.vy*=-1;
+
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+
+            ctx.fillStyle=`rgba(66,245,215,${.65+Math.sin(p.phase)*.25})`;
+
+            ctx.shadowBlur=12;
+            ctx.shadowColor="#42f5d7";
+
+            ctx.fill();
+
+            ctx.shadowBlur=0;
+
+            for(let j=i+1;j<particles.length;j++){
+
+                const q=particles[j];
+                const d=Math.hypot(p.x-q.x,p.y-q.y);
+
+                if(d<115){
+
+                    ctx.beginPath();
+                    ctx.moveTo(p.x,p.y);
+                    ctx.lineTo(q.x,q.y);
+
+                    ctx.strokeStyle=`rgba(66,180,220,${(1-d/115)*.19})`;
+                    ctx.stroke();
+
+                }
+
+            }
+
+        });
+
+        if(!reduced)requestAnimationFrame(draw);
+
+    }
+
+    window.addEventListener("mousemove",e=>{
+
+        mouse.x=e.clientX;
+        mouse.y=e.clientY;
+
+    },{passive:true});
+
+    window.addEventListener("touchmove",e=>{
+
+        if(e.touches.length){
+
+            mouse.x=e.touches[0].clientX;
+            mouse.y=e.touches[0].clientY;
+
+        }
+
+    },{passive:true});
+
+    window.addEventListener("resize",resize);
+
+    resize();
+    draw();
+
+})();
+
+
+/* =========================================
+   SAVED DOCKING JOB SELECTOR
+========================================= */
+
+const jobSelect=document.getElementById("dockingJobSelect");
+const loadJobButton=document.getElementById("loadDockingButton");
+
+if(jobSelect&&loadJobButton){
+
+    loadJobButton.addEventListener("click",()=>{
+
+        if(!jobSelect.value){
+
+            alert("Please select a saved docking result.");
+            return;
+
+        }
+
+        window.location.href="/visualization/docking/"+encodeURIComponent(jobSelect.value);
+
     });
 
-    let model = null;
-    let chains = [];
+}
 
-    // Water is visible by default to match the reference appearance.
-    let showWater = true;
-    let showOther = true;
-    let showLabels = false;
 
-    function getSelection() {
-        const chain = chainSelect.value;
-        return chain === "all" ? {} : {chain: chain};
+/* =========================================
+   INTERACTION BAR ANIMATION
+========================================= */
+
+document.querySelectorAll(".interaction-bar-fill").forEach(bar=>{
+
+    const width=Math.max(0,Math.min(100,Number(bar.dataset.width)||0));
+
+    requestAnimationFrame(()=>{
+
+        bar.style.width=width+"%";
+
+    });
+
+});
+
+
+/* =========================================
+   3D MOLECULAR VIEWER
+========================================= */
+
+{% if protein %}
+
+(function(){
+
+    const viewerElement=document.getElementById("viewer");
+    const viewerContainer=document.getElementById("viewerContainer");
+    const status=document.getElementById("viewerStatus");
+
+    if(!window.$3Dmol){
+
+        status.textContent="3Dmol library failed to load";
+        return;
+
     }
 
-    function getColorStyle(style) {
+    const viewer=$3Dmol.createViewer(viewerElement,{
 
-        const selectedColor = colorSelect.value;
+        backgroundColor:"#030912",
+        antialias:true
 
-        // Spectrum is a special cartoon colour mode in 3Dmol.
-        if (style === "cartoon") {
+    });
 
-            if (selectedColor === "spectrum") {
-                return {
-                    cartoon: {
-                        color: "spectrum",
-                        opacity: 1,
-                        thickness: 0.55
-                    }
-                };
-            }
+    const isDocking={{ "true" if docking else "false" }};
 
-            if (selectedColor === "chain") {
-                return {
-                    cartoon: {
-                        colorscheme: "chain",
-                        opacity: 1,
-                        thickness: 0.55
-                    }
-                };
-            }
+    let proteinModel=null;
+    let ligandModel=null;
+    let normalModel=null;
 
-            if (selectedColor === "ss") {
-                return {
-                    cartoon: {
-                        colorscheme: "ssJmol",
-                        opacity: 1,
-                        thickness: 0.55
-                    }
-                };
-            }
+    let showProtein=true;
+    let showLigand=true;
+    let showPocket=true;
 
-            return {
-                cartoon: {
-                    colorscheme: "default",
-                    opacity: 1,
-                    thickness: 0.55
-                }
-            };
-        }
+    let chains=[];
+    let showWater=true;
+    let showOther=true;
+    let showLabels=false;
 
-        // Other representations use atom colour schemes.
-        let scheme = "Jmol";
+    const interactionLines={{ (docking.interactions.interaction_lines|default([]))|tojson if docking else "[]" }};
 
-        if (selectedColor === "chain") {
-            scheme = "chain";
-        } else if (selectedColor === "ss") {
-            scheme = "ssJmol";
-        }
+    const pocketResidues={{ (docking.interactions.highlight_residues|default([]))|tojson if docking else "[]" }};
 
-        if (style === "stick") {
-            return {
-                stick: {
-                    colorscheme: scheme,
-                    radius: 0.18
-                }
-            };
-        }
+    const colors={
 
-        if (style === "sphere") {
-            return {
-                sphere: {
-                    colorscheme: scheme,
-                    scale: 0.85
-                }
-            };
-        }
+        hydrogen_bond:"#42f5d7",
+        hydrophobic:"#f5c451",
+        salt_bridge:"#a78bfa",
+        halogen_contact:"#ff8b61",
+        metal_coordination:"#4a9dff",
+        other:"#a9bac6"
 
-        if (style === "line") {
-            return {
-                line: {
-                    colorscheme: scheme
-                }
-            };
-        }
+    };
 
-        if (style === "cross") {
-            return {
-                cross: {
-                    colorscheme: scheme,
-                    radius: 0.35
-                }
-            };
-        }
 
-        return {
-            cartoon: {
-                color: "spectrum",
-                opacity: 1,
-                thickness: 0.55
-            }
-        };
-    }
+    /* INTERACTION LINES */
 
-    function renderStructure() {
+    function addInteractionLines(){
 
-        if (!model) return;
+        interactionLines.forEach(item=>{
 
-        try {
-
-            viewer.removeAllSurfaces();
-
-            if (typeof viewer.removeAllLabels === "function") {
-                viewer.removeAllLabels();
-            }
-
-            const selection = getSelection();
-            const style = styleSelect.value;
-
-            // Clear previous styles before applying the new representation.
-            model.setStyle({}, {});
-
-            const proteinSelection = {
-                ...selection,
-                hetflag: false
-            };
-
-            if (style === "surface") {
-
-                let surfaceScheme = "default";
-
-                if (colorSelect.value === "chain") {
-                    surfaceScheme = "chain";
-                } else if (colorSelect.value === "ss") {
-                    surfaceScheme = "ssJmol";
-                }
-
-                viewer.addSurface(
-                    $3Dmol.SurfaceType.VDW,
-                    {
-                        opacity: 0.88,
-                        colorscheme: surfaceScheme
-                    },
-                    proteinSelection
-                );
-
-                // Keep a subtle rainbow ribbon visible over the surface
-                // when Rainbow Spectrum is selected.
-                if (colorSelect.value === "spectrum") {
-                    model.setStyle(
-                        proteinSelection,
-                        {
-                            cartoon: {
-                                color: "spectrum",
-                                opacity: 0.95,
-                                thickness: 0.35
-                            }
-                        }
-                    );
-                }
-
-            } else {
-
-                model.setStyle(
-                    proteinSelection,
-                    getColorStyle(style)
-                );
-            }
-
-            // Ligands and other non-water hetero atoms.
-            if (showOther) {
-
-                model.setStyle(
-                    {
-                        ...selection,
-                        hetflag: true,
-                        not: {
-                            resn: ["HOH", "WAT", "DOD"]
-                        }
-                    },
-                    {
-                        stick: {
-                            color: "#ff982e",
-                            radius: 0.22
-                        },
-                        sphere: {
-                            color: "#ffad42",
-                            scale: 0.22
-                        }
-                    }
-                );
-            }
-
-            // Small blue water molecules.
-            if (showWater) {
-
-                model.setStyle(
-                    {
-                        ...selection,
-                        resn: ["HOH", "WAT", "DOD"]
-                    },
-                    {
-                        sphere: {
-                            color: "#27aaff",
-                            scale: 0.32
-                        }
-                    }
-                );
-            }
-
-            // Chain labels.
-            if (showLabels) {
-
-                const selectedChains =
-                    chainSelect.value === "all"
-                        ? chains
-                        : [chainSelect.value];
-
-                selectedChains.forEach(function(chain) {
-
-                    const atoms = model.selectedAtoms({
-                        chain: chain,
-                        atom: "CA"
-                    });
-
-                    if (atoms.length) {
-
-                        const atom = atoms[0];
-
-                        viewer.addLabel("Chain " + chain, {
-                            position: {
-                                x: atom.x,
-                                y: atom.y,
-                                z: atom.z
-                            },
-                            backgroundColor: "#102432",
-                            fontColor: "#38d6c2",
-                            fontSize: 12,
-                            borderThickness: 0
-                        });
-                    }
-                });
-            }
-
-            viewer.render();
-
-            status.textContent = "Structure rendered successfully";
-
-        } catch (error) {
-
-            console.error("Rendering error:", error);
-            status.textContent = "Rendering error: " + error.message;
-        }
-    }
-
-    async function loadStructure() {
-
-        try {
-
-            status.textContent = "Downloading PDB structure...";
-
-            const response = await fetch(
-                {{ protein.structure_url|tojson }}
+            const filter=document.querySelector(
+                '.interaction-filter[value="'+item.type+'"]'
             );
 
-            if (!response.ok) {
-                throw new Error("PDB server returned HTTP " + response.status);
-            }
+            if(filter&&!filter.checked)return;
 
-            const pdbText = await response.text();
+            if(!item.start||!item.end)return;
 
-            if (!pdbText || !pdbText.includes("ATOM")) {
-                throw new Error("Downloaded file does not contain PDB atom records.");
-            }
+            viewer.addLine({
 
-            status.textContent = "Parsing molecular structure...";
+                start:item.start,
+                end:item.end,
 
-            const lines = pdbText.split(/\r?\n/);
-            const chainSet = new Set();
+                color:colors[item.type]||colors.other,
 
-            lines.forEach(function(line) {
+                linewidth:2,
+                dashed:true
 
-                if (line.startsWith("ATOM  ")) {
-                    chainSet.add(
-                        line.substring(21,22).trim() || "-"
-                    );
+            });
+
+        });
+
+    }
+
+
+    /* RENDER DOCKING COMPLEX */
+
+    function renderDocking(){
+
+        viewer.removeAllShapes();
+        viewer.removeAllSurfaces();
+
+        if(proteinModel){
+
+            proteinModel.setStyle({},{});
+
+            if(showProtein){
+
+                proteinModel.setStyle({hetflag:false},{
+
+                    cartoon:{
+
+                        color:"#9aabb8",
+                        opacity:.9,
+                        thickness:.55
+
+                    }
+
+                });
+
+                if(showPocket&&Array.isArray(pocketResidues)){
+
+                    pocketResidues.forEach(residue=>{
+
+                        const selection={
+
+                            resi:parseInt(residue.residue_number,10)
+
+                        };
+
+                        if(residue.chain&&residue.chain!=="-"){
+
+                            selection.chain=residue.chain;
+
+                        }
+
+                        if(residue.residue){
+
+                            selection.resn=residue.residue;
+
+                        }
+
+                        proteinModel.setStyle(selection,{
+
+                            stick:{
+
+                                color:"#42f5d7",
+                                radius:.22
+
+                            }
+
+                        });
+
+                    });
+
                 }
-            });
 
-            chains = Array.from(chainSet).sort();
+            }
 
-            chains.forEach(function(chain) {
+        }
 
-                const option = document.createElement("option");
+        if(ligandModel){
 
-                option.value = chain;
-                option.textContent =
-                    chain === "-" ? "Chain -" : "Chain " + chain;
+            ligandModel.setStyle({},{});
 
-                chainSelect.appendChild(option);
-            });
+            if(showLigand){
 
-            model = viewer.addModel(pdbText, "pdb");
+                ligandModel.setStyle({},{ 
 
-            const atoms = model.selectedAtoms({});
+                    stick:{
 
-            if (!atoms.length) {
-                throw new Error("3Dmol.js could not parse atoms from the PDB file.");
+                        colorscheme:"Jmol",
+                        radius:.22
+
+                    },
+
+                    sphere:{
+
+                        colorscheme:"Jmol",
+                        scale:.24
+
+                    }
+
+                });
+
+            }
+
+        }
+
+        addInteractionLines();
+
+        viewer.render();
+
+    }
+
+
+    /* LOAD DOCKING COMPLEX */
+
+    async function loadDocking(){
+
+        try{
+
+            status.textContent="Loading docked protein and ligand...";
+
+            const proteinResponse=await fetch({{ protein.structure_url|tojson }});
+
+            if(!proteinResponse.ok){
+
+                throw new Error("Could not load docking protein.");
+
+            }
+
+            const proteinText=await proteinResponse.text();
+
+            const dockingLigandUrl={{ docking.ligand_url|tojson if docking else "null" }};
+
+            if(!dockingLigandUrl){
+
+                throw new Error("Docking ligand URL is unavailable.");
+
+            }
+
+            const ligandResponse=await fetch(dockingLigandUrl);
+
+            if(!ligandResponse.ok){
+
+                throw new Error("Could not load docked ligand.");
+
+            }
+
+            const ligandText=await ligandResponse.text();
+
+            if(!proteinText.includes("ATOM")){
+
+                throw new Error("Protein PDB contains no atom records.");
+
+            }
+
+            if(!ligandText.includes("ATOM")&&!ligandText.includes("HETATM")){
+
+                throw new Error("Ligand pose contains no atom records.");
+
+            }
+
+            proteinModel=viewer.addModel(proteinText,"pdb");
+            ligandModel=viewer.addModel(ligandText,"pdb");
+
+            if(!proteinModel.selectedAtoms({}).length){
+
+                throw new Error("Could not parse protein structure.");
+
+            }
+
+            if(!ligandModel.selectedAtoms({}).length){
+
+                throw new Error("Could not parse ligand structure.");
+
             }
 
             viewer.resize();
 
-            renderStructure();
+            renderDocking();
 
-            // Frame the full molecule after loading.
             viewer.zoomTo();
             viewer.render();
 
-            status.textContent =
-                "Loaded " + atoms.length + " atoms successfully";
+            status.textContent="Docking complex loaded · predicted interactions available";
 
-        } catch (error) {
+        }catch(error){
 
-            console.error("Structure loading error:", error);
+            console.error(error);
 
-            status.textContent = error.message;
+            status.textContent=error.message;
 
-            viewerElement.innerHTML =
-                "<div class='empty'>Unable to display this structure.<br>" +
-                error.message + "</div>";
+            viewerElement.innerHTML=
+
+                "<div class='empty'>Unable to load docking complex.<br>"+
+
+                error.message+
+
+                "</div>";
+
         }
+
     }
 
-    styleSelect.addEventListener("change", renderStructure);
-    colorSelect.addEventListener("change", renderStructure);
-    chainSelect.addEventListener("change", renderStructure);
 
-    document.getElementById("waterToggle")
-        .addEventListener("click", function() {
+    /* LOAD NORMAL PDB STRUCTURE */
 
-            showWater = !showWater;
+    function loadPDB(){
 
-            this.textContent = showWater
-                ? "Hide Water"
-                : "Show Water";
+        const styleSelect=document.getElementById("styleSelect");
+        const colorSelect=document.getElementById("colorSelect");
+        const chainSelect=document.getElementById("chainSelect");
 
-            renderStructure();
-        });
 
-    document.getElementById("ligandToggle")
-        .addEventListener("click", function() {
+        function getSelection(){
 
-            showOther = !showOther;
+            const chain=chainSelect.value;
 
-            this.textContent = showOther
-                ? "Hide Non-Protein Atoms"
-                : "Show Non-Protein Atoms";
+            return chain==="all"?{}:{chain:chain};
 
-            renderStructure();
-        });
+        }
 
-    document.getElementById("labelsToggle")
-        .addEventListener("click", function() {
 
-            showLabels = !showLabels;
+        function getColorStyle(style){
 
-            this.textContent = showLabels
-                ? "Hide Chain Labels"
-                : "Toggle Chain Labels";
+            const selected=colorSelect.value;
 
-            renderStructure();
-        });
+            if(style==="cartoon"){
 
-    document.getElementById("resetButton")
-        .addEventListener("click", function() {
+                if(selected==="spectrum"){
 
-            viewer.zoomTo();
-            viewer.render();
-        });
+                    return {
 
-    document.getElementById("centerButton")
-        .addEventListener("click", function() {
+                        cartoon:{
 
-            viewer.zoomTo(getSelection());
-            viewer.render();
-        });
+                            color:"spectrum",
+                            opacity:1,
+                            thickness:.55
 
-    document.getElementById("zoomIn")
-        .addEventListener("click", function() {
+                        }
 
-            viewer.zoom(1.3);
-            viewer.render();
-        });
+                    };
 
-    document.getElementById("zoomOut")
-        .addEventListener("click", function() {
+                }
 
-            viewer.zoom(0.77);
-            viewer.render();
-        });
+                if(selected==="chain"){
 
-    document.getElementById("fullscreenButton")
-        .addEventListener("click", function() {
+                    return {
 
-            if (!document.fullscreenElement) {
+                        cartoon:{
 
-                viewerContainer.requestFullscreen().catch(function(error) {
-                    console.error("Fullscreen error:", error);
+                            colorscheme:"chain",
+                            opacity:1,
+                            thickness:.55
+
+                        }
+
+                    };
+
+                }
+
+                if(selected==="ss"){
+
+                    return {
+
+                        cartoon:{
+
+                            colorscheme:"ssJmol",
+                            opacity:1,
+                            thickness:.55
+
+                        }
+
+                    };
+
+                }
+
+                return {
+
+                    cartoon:{
+
+                        colorscheme:"default",
+                        opacity:1,
+                        thickness:.55
+
+                    }
+
+                };
+
+            }
+
+            let scheme="Jmol";
+
+            if(selected==="chain")scheme="chain";
+            else if(selected==="ss")scheme="ssJmol";
+
+            if(style==="stick"){
+
+                return {stick:{colorscheme:scheme,radius:.18}};
+
+            }
+
+            if(style==="sphere"){
+
+                return {sphere:{colorscheme:scheme,scale:.85}};
+
+            }
+
+            if(style==="line"){
+
+                return {line:{colorscheme:scheme}};
+
+            }
+
+            if(style==="cross"){
+
+                return {cross:{colorscheme:scheme,radius:.35}};
+
+            }
+
+            return {
+
+                cartoon:{
+
+                    color:"spectrum",
+                    opacity:1,
+                    thickness:.55
+
+                }
+
+            };
+
+        }
+
+
+        /* RENDER STRUCTURE */
+
+        function renderStructure(){
+
+            if(!normalModel)return;
+
+            try{
+
+                viewer.removeAllSurfaces();
+
+                if(typeof viewer.removeAllLabels==="function"){
+
+                    viewer.removeAllLabels();
+
+                }
+
+                const selection=getSelection();
+                const style=styleSelect.value;
+
+                normalModel.setStyle({},{});
+
+                const proteinSelection={...selection,hetflag:false};
+
+                if(style==="surface"){
+
+                    let scheme="default";
+
+                    if(colorSelect.value==="chain")scheme="chain";
+                    else if(colorSelect.value==="ss")scheme="ssJmol";
+
+                    viewer.addSurface(
+
+                        $3Dmol.SurfaceType.VDW,
+
+                        {
+
+                            opacity:.88,
+                            colorscheme:scheme
+
+                        },
+
+                        proteinSelection
+
+                    );
+
+                    if(colorSelect.value==="spectrum"){
+
+                        normalModel.setStyle(proteinSelection,{
+
+                            cartoon:{
+
+                                color:"spectrum",
+                                opacity:.95,
+                                thickness:.35
+
+                            }
+
+                        });
+
+                    }
+
+                }else{
+
+                    normalModel.setStyle(
+
+                        proteinSelection,
+
+                        getColorStyle(style)
+
+                    );
+
+                }
+
+                if(showOther){
+
+                    normalModel.setStyle(
+
+                        {
+
+                            ...selection,
+                            hetflag:true,
+                            not:{resn:["HOH","WAT","DOD"]}
+
+                        },
+
+                        {
+
+                            stick:{
+
+                                color:"#ff982e",
+                                radius:.22
+
+                            },
+
+                            sphere:{
+
+                                color:"#ffad42",
+                                scale:.22
+
+                            }
+
+                        }
+
+                    );
+
+                }
+
+                if(showWater){
+
+                    normalModel.setStyle(
+
+                        {
+
+                            ...selection,
+                            resn:["HOH","WAT","DOD"]
+
+                        },
+
+                        {
+
+                            sphere:{
+
+                                color:"#27aaff",
+                                scale:.32
+
+                            }
+
+                        }
+
+                    );
+
+                }
+
+                if(showLabels){
+
+                    const selected=chainSelect.value==="all"?
+
+                        chains:
+
+                        [chainSelect.value];
+
+                    selected.forEach(chain=>{
+
+                        const atoms=normalModel.selectedAtoms({
+
+                            chain:chain,
+                            atom:"CA"
+
+                        });
+
+                        if(atoms.length){
+
+                            const atom=atoms[0];
+
+                            viewer.addLabel("Chain "+chain,{
+
+                                position:{
+
+                                    x:atom.x,
+                                    y:atom.y,
+                                    z:atom.z
+
+                                },
+
+                                backgroundColor:"#102432",
+                                fontColor:"#42f5d7",
+                                fontSize:12,
+                                borderThickness:0
+
+                            });
+
+                        }
+
+                    });
+
+                }
+
+                viewer.render();
+
+                status.textContent="Structure rendered successfully";
+
+            }catch(error){
+
+                console.error(error);
+
+                status.textContent="Rendering error: "+error.message;
+
+            }
+
+        }
+
+
+        /* DOWNLOAD PDB */
+
+        async function loadStructure(){
+
+            try{
+
+                status.textContent="Downloading PDB structure...";
+
+                const response=await fetch({{ protein.structure_url|tojson }});
+
+                if(!response.ok){
+
+                    throw new Error("PDB server returned HTTP "+response.status);
+
+                }
+
+                const pdbText=await response.text();
+
+                if(!pdbText||!pdbText.includes("ATOM")){
+
+                    throw new Error("Downloaded file does not contain PDB atom records.");
+
+                }
+
+                const chainSet=new Set();
+
+                pdbText.split(/\r?\n/).forEach(line=>{
+
+                    if(line.startsWith("ATOM  ")){
+
+                        chainSet.add(line.substring(21,22).trim()||"-");
+
+                    }
+
                 });
 
-            } else {
+                chains=Array.from(chainSet).sort();
 
-                document.exitFullscreen();
+                chains.forEach(chain=>{
+
+                    const option=document.createElement("option");
+
+                    option.value=chain;
+
+                    option.textContent=chain==="-"?"Chain -":"Chain "+chain;
+
+                    chainSelect.appendChild(option);
+
+                });
+
+                normalModel=viewer.addModel(pdbText,"pdb");
+
+                const atoms=normalModel.selectedAtoms({});
+
+                if(!atoms.length){
+
+                    throw new Error("3Dmol.js could not parse atoms from the PDB file.");
+
+                }
+
+                viewer.resize();
+
+                renderStructure();
+
+                viewer.zoomTo();
+                viewer.render();
+
+                status.textContent="Loaded "+atoms.length+" atoms successfully";
+
+            }catch(error){
+
+                console.error(error);
+
+                status.textContent=error.message;
+
+                viewerElement.innerHTML=
+
+                    "<div class='empty'>Unable to display this structure.<br>"+
+
+                    error.message+
+
+                    "</div>";
+
             }
+
+        }
+
+
+        /* NORMAL PDB CONTROL EVENTS */
+
+        styleSelect.addEventListener("change",renderStructure);
+        colorSelect.addEventListener("change",renderStructure);
+        chainSelect.addEventListener("change",renderStructure);
+
+        document.getElementById("waterToggle").addEventListener("click",function(){
+
+            showWater=!showWater;
+
+            this.textContent=showWater?"Hide Water":"Show Water";
+
+            renderStructure();
+
         });
 
-    document.addEventListener("fullscreenchange", function() {
+        document.getElementById("ligandToggle").addEventListener("click",function(){
+
+            showOther=!showOther;
+
+            this.textContent=showOther?"Hide Non-Protein Atoms":"Show Non-Protein Atoms";
+
+            renderStructure();
+
+        });
+
+        document.getElementById("labelsToggle").addEventListener("click",function(){
+
+            showLabels=!showLabels;
+
+            this.textContent=showLabels?"Hide Chain Labels":"Toggle Chain Labels";
+
+            renderStructure();
+
+        });
+
+        loadStructure();
+
+    }
+
+
+    /* DOCKING OR PDB INITIALIZATION */
+
+    if(isDocking){
+
+        loadDocking();
+
+        document.querySelectorAll(".interaction-filter").forEach(input=>{
+
+            input.addEventListener("change",renderDocking);
+
+        });
+
+        document.getElementById("proteinToggle").addEventListener("click",function(){
+
+            showProtein=!showProtein;
+
+            this.textContent=showProtein?"Hide Protein":"Show Protein";
+
+            renderDocking();
+
+        });
+
+        document.getElementById("ligandToggle").addEventListener("click",function(){
+
+            showLigand=!showLigand;
+
+            this.textContent=showLigand?"Hide Ligand":"Show Ligand";
+
+            renderDocking();
+
+        });
+
+        document.getElementById("residueToggle").addEventListener("click",function(){
+
+            showPocket=!showPocket;
+
+            this.textContent=showPocket?"Hide Pocket Highlight":"Show Pocket Highlight";
+
+            renderDocking();
+
+        });
+
+    }else{
+
+        loadPDB();
+
+    }
+
+
+    /* VIEWER CONTROLS */
+
+    document.getElementById("resetButton").addEventListener("click",()=>{
+
+        viewer.zoomTo();
+        viewer.render();
+
+    });
+
+    document.getElementById("centerButton").addEventListener("click",()=>{
+
+        viewer.zoomTo();
+        viewer.render();
+
+    });
+
+    document.getElementById("zoomIn").addEventListener("click",()=>{
+
+        viewer.zoom(1.3);
+        viewer.render();
+
+    });
+
+    document.getElementById("zoomOut").addEventListener("click",()=>{
+
+        viewer.zoom(.77);
+        viewer.render();
+
+    });
+
+    document.getElementById("fullscreenButton").addEventListener("click",()=>{
+
+        if(!document.fullscreenElement){
+
+            viewerContainer.requestFullscreen().catch(error=>{
+
+                console.error("Fullscreen error:",error);
+
+            });
+
+        }else{
+
+            document.exitFullscreen();
+
+        }
+
+    });
+
+    document.addEventListener("fullscreenchange",()=>{
 
         viewer.resize();
         viewer.render();
+
     });
 
-    window.addEventListener("resize", function() {
+    window.addEventListener("resize",()=>{
 
         viewer.resize();
         viewer.render();
-    });
 
-    loadStructure();
+    });
 
 })();
-</script>
+
 {% endif %}
+
+</script>
 
 </body>
 </html>
