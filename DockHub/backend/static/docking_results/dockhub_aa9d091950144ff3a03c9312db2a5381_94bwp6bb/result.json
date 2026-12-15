@@ -1,0 +1,1343 @@
+{
+  "job_id": "aa9d091950144ff3a03c9312db2a5381",
+  "pdb_id": "4TZT",
+  "protein_title": "CRYSTAL STRUCTURE OF MYCOBACTERIUM TUBERCULOSIS ENOYL REDUCTASE (INHA) COMPLEXED WITH N-(3-CHLORO-2-METHYLPHENYL)-1-CYCLOHEXYL- 5-OXOPYRROLIDINE-3-CARBOXAMIDE",
+  "compound": "Ibuprofen, (+-)-",
+  "cid": 3672,
+  "best_affinity": -6.775,
+  "affinities": [
+    {
+      "mode": 1,
+      "affinity": -6.775
+    },
+    {
+      "mode": 2,
+      "affinity": -6.626
+    },
+    {
+      "mode": 3,
+      "affinity": -6.322
+    },
+    {
+      "mode": 4,
+      "affinity": -6.293
+    },
+    {
+      "mode": 5,
+      "affinity": -6.22
+    },
+    {
+      "mode": 6,
+      "affinity": -6.208
+    },
+    {
+      "mode": 7,
+      "affinity": -6.091
+    },
+    {
+      "mode": 8,
+      "affinity": -6.048
+    },
+    {
+      "mode": 9,
+      "affinity": -5.844
+    }
+  ],
+  "box": {
+    "center_x": 46.015,
+    "center_y": 53.114999999999995,
+    "center_z": 56.0805,
+    "size_x": 20.0,
+    "size_y": 21.85,
+    "size_z": 20.0
+  },
+  "pocket": {
+    "method": "Co-crystallized ligand",
+    "ligand_name": "NAD",
+    "chain": "A",
+    "residue_number": "500",
+    "atom_count": 44,
+    "description": "The search box was centred on a non-water co-crystallized ligand found in the PDB structure."
+  },
+  "interactions": {
+    "counts": {
+      "hydrogen_bond": 2,
+      "hydrophobic": 37,
+      "salt_bridge": 0,
+      "halogen_contact": 0,
+      "metal_coordination": 0,
+      "other": 16
+    },
+    "total_contacts": 55,
+    "residue_contacts": [
+      {
+        "residue": "ALA",
+        "chain": "A",
+        "residue_number": "191",
+        "insertion_code": "",
+        "distance": 3.13,
+        "types": [
+          "hydrogen_bond",
+          "other"
+        ],
+        "interaction_label": "Hydrogen Bond, Other",
+        "contact_count": 5
+      },
+      {
+        "residue": "ASP",
+        "chain": "A",
+        "residue_number": "148",
+        "insertion_code": "",
+        "distance": 3.17,
+        "types": [
+          "hydrogen_bond",
+          "other"
+        ],
+        "interaction_label": "Hydrogen Bond, Other",
+        "contact_count": 3
+      },
+      {
+        "residue": "GLY",
+        "chain": "A",
+        "residue_number": "192",
+        "insertion_code": "",
+        "distance": 3.28,
+        "types": [
+          "other"
+        ],
+        "interaction_label": "Other",
+        "contact_count": 2
+      },
+      {
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "insertion_code": "",
+        "distance": 3.3,
+        "types": [
+          "hydrophobic",
+          "other"
+        ],
+        "interaction_label": "Hydrophobic, Other",
+        "contact_count": 7
+      },
+      {
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "insertion_code": "",
+        "distance": 3.35,
+        "types": [
+          "hydrophobic",
+          "other"
+        ],
+        "interaction_label": "Hydrophobic, Other",
+        "contact_count": 25
+      },
+      {
+        "residue": "MET",
+        "chain": "A",
+        "residue_number": "199",
+        "insertion_code": "",
+        "distance": 3.38,
+        "types": [
+          "hydrophobic"
+        ],
+        "interaction_label": "Hydrophobic",
+        "contact_count": 2
+      },
+      {
+        "residue": "PRO",
+        "chain": "A",
+        "residue_number": "193",
+        "insertion_code": "",
+        "distance": 3.52,
+        "types": [
+          "hydrophobic"
+        ],
+        "interaction_label": "Hydrophobic",
+        "contact_count": 2
+      },
+      {
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "21",
+        "insertion_code": "",
+        "distance": 3.53,
+        "types": [
+          "hydrophobic"
+        ],
+        "interaction_label": "Hydrophobic",
+        "contact_count": 1
+      },
+      {
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "194",
+        "insertion_code": "",
+        "distance": 3.54,
+        "types": [
+          "hydrophobic",
+          "other"
+        ],
+        "interaction_label": "Hydrophobic, Other",
+        "contact_count": 4
+      },
+      {
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "215",
+        "insertion_code": "",
+        "distance": 3.73,
+        "types": [
+          "hydrophobic"
+        ],
+        "interaction_label": "Hydrophobic",
+        "contact_count": 3
+      },
+      {
+        "residue": "LEU",
+        "chain": "A",
+        "residue_number": "218",
+        "insertion_code": "",
+        "distance": 3.73,
+        "types": [
+          "hydrophobic"
+        ],
+        "interaction_label": "Hydrophobic",
+        "contact_count": 1
+      }
+    ],
+    "interaction_lines": [
+      {
+        "type": "hydrogen_bond",
+        "distance": 3.13,
+        "protein_atom": "O",
+        "ligand_atom": "O",
+        "residue": "ALA",
+        "chain": "A",
+        "residue_number": "191",
+        "start": {
+          "x": 37.818,
+          "y": 43.33,
+          "z": 57.433
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "hydrogen_bond",
+        "distance": 3.17,
+        "protein_atom": "O",
+        "ligand_atom": "O",
+        "residue": "ASP",
+        "chain": "A",
+        "residue_number": "148",
+        "start": {
+          "x": 38.973,
+          "y": 45.57,
+          "z": 54.183
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.28,
+        "protein_atom": "O",
+        "ligand_atom": "C",
+        "residue": "GLY",
+        "chain": "A",
+        "residue_number": "192",
+        "start": {
+          "x": 39.748,
+          "y": 43.081,
+          "z": 60.007
+        },
+        "end": {
+          "x": 41.644,
+          "y": 45.704,
+          "z": 59.494
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.3,
+        "protein_atom": "CE1",
+        "ligand_atom": "C",
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "start": {
+          "x": 36.787,
+          "y": 52.29,
+          "z": 58.865
+        },
+        "end": {
+          "x": 38.583,
+          "y": 49.603,
+          "z": 59.541
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.35,
+        "protein_atom": "CD2",
+        "ligand_atom": "O",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.735,
+          "y": 46.257,
+          "z": 58.236
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.38,
+        "protein_atom": "CE",
+        "ligand_atom": "C",
+        "residue": "MET",
+        "chain": "A",
+        "residue_number": "199",
+        "start": {
+          "x": 39.627,
+          "y": 50.241,
+          "z": 65.123
+        },
+        "end": {
+          "x": 37.082,
+          "y": 49.923,
+          "z": 62.918
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.39,
+        "protein_atom": "CE",
+        "ligand_atom": "C",
+        "residue": "MET",
+        "chain": "A",
+        "residue_number": "199",
+        "start": {
+          "x": 39.627,
+          "y": 50.241,
+          "z": 65.123
+        },
+        "end": {
+          "x": 36.922,
+          "y": 51.359,
+          "z": 63.421
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.44,
+        "protein_atom": "CE1",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 34.832,
+          "y": 47.865,
+          "z": 59.473
+        },
+        "end": {
+          "x": 36.915,
+          "y": 49.824,
+          "z": 61.39
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.44,
+        "protein_atom": "CB",
+        "ligand_atom": "O",
+        "residue": "ALA",
+        "chain": "A",
+        "residue_number": "191",
+        "start": {
+          "x": 40.883,
+          "y": 42.442,
+          "z": 56.655
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.47,
+        "protein_atom": "OH",
+        "ligand_atom": "C",
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "start": {
+          "x": 37.345,
+          "y": 51.268,
+          "z": 56.757
+        },
+        "end": {
+          "x": 38.583,
+          "y": 49.603,
+          "z": 59.541
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.52,
+        "protein_atom": "CA",
+        "ligand_atom": "C",
+        "residue": "PRO",
+        "chain": "A",
+        "residue_number": "193",
+        "start": {
+          "x": 38.889,
+          "y": 44.227,
+          "z": 62.38
+        },
+        "end": {
+          "x": 39.528,
+          "y": 47.204,
+          "z": 60.607
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.53,
+        "protein_atom": "CD1",
+        "ligand_atom": "C",
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "21",
+        "start": {
+          "x": 44.847,
+          "y": 45.164,
+          "z": 58.108
+        },
+        "end": {
+          "x": 41.644,
+          "y": 45.704,
+          "z": 59.494
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.53,
+        "protein_atom": "CE1",
+        "ligand_atom": "C",
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "start": {
+          "x": 36.787,
+          "y": 52.29,
+          "z": 58.865
+        },
+        "end": {
+          "x": 36.915,
+          "y": 49.824,
+          "z": 61.39
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.54,
+        "protein_atom": "N",
+        "ligand_atom": "C",
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "194",
+        "start": {
+          "x": 41.288,
+          "y": 44.436,
+          "z": 62.782
+        },
+        "end": {
+          "x": 41.644,
+          "y": 45.704,
+          "z": 59.494
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.55,
+        "protein_atom": "CD1",
+        "ligand_atom": "C",
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "start": {
+          "x": 35.795,
+          "y": 52.758,
+          "z": 59.734
+        },
+        "end": {
+          "x": 36.915,
+          "y": 49.824,
+          "z": 61.39
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.58,
+        "protein_atom": "O",
+        "ligand_atom": "O",
+        "residue": "ASP",
+        "chain": "A",
+        "residue_number": "148",
+        "start": {
+          "x": 38.973,
+          "y": 45.57,
+          "z": 54.183
+        },
+        "end": {
+          "x": 41.402,
+          "y": 47.09,
+          "z": 56.326
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.58,
+        "protein_atom": "CE2",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.167,
+          "y": 45.858,
+          "z": 59.438
+        },
+        "end": {
+          "x": 38.494,
+          "y": 47.89,
+          "z": 61.243
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.61,
+        "protein_atom": "CZ",
+        "ligand_atom": "C",
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "start": {
+          "x": 36.411,
+          "y": 51.758,
+          "z": 57.623
+        },
+        "end": {
+          "x": 38.583,
+          "y": 49.603,
+          "z": 59.541
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.62,
+        "protein_atom": "CG",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.375,
+          "y": 47.458,
+          "z": 57.641
+        },
+        "end": {
+          "x": 38.583,
+          "y": 49.603,
+          "z": 59.541
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.64,
+        "protein_atom": "CE1",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 34.832,
+          "y": 47.865,
+          "z": 59.473
+        },
+        "end": {
+          "x": 38.034,
+          "y": 49.081,
+          "z": 60.702
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.67,
+        "protein_atom": "CD1",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 35.412,
+          "y": 48.255,
+          "z": 58.264
+        },
+        "end": {
+          "x": 38.034,
+          "y": 49.081,
+          "z": 60.702
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.67,
+        "protein_atom": "CD1",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 35.412,
+          "y": 48.255,
+          "z": 58.264
+        },
+        "end": {
+          "x": 38.583,
+          "y": 49.603,
+          "z": 59.541
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.67,
+        "protein_atom": "C",
+        "ligand_atom": "O",
+        "residue": "ALA",
+        "chain": "A",
+        "residue_number": "191",
+        "start": {
+          "x": 38.478,
+          "y": 42.289,
+          "z": 57.431
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.7,
+        "protein_atom": "CZ",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 35.213,
+          "y": 46.65,
+          "z": 60.056
+        },
+        "end": {
+          "x": 38.494,
+          "y": 47.89,
+          "z": 61.243
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.72,
+        "protein_atom": "CB",
+        "ligand_atom": "C",
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "194",
+        "start": {
+          "x": 43.627,
+          "y": 43.893,
+          "z": 62.068
+        },
+        "end": {
+          "x": 41.644,
+          "y": 45.704,
+          "z": 59.494
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.73,
+        "protein_atom": "CB",
+        "ligand_atom": "O",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 37.004,
+          "y": 47.892,
+          "z": 56.345
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.73,
+        "protein_atom": "CG2",
+        "ligand_atom": "C",
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "215",
+        "start": {
+          "x": 36.724,
+          "y": 49.156,
+          "z": 67.282
+        },
+        "end": {
+          "x": 36.061,
+          "y": 49.017,
+          "z": 63.612
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.73,
+        "protein_atom": "CD2",
+        "ligand_atom": "C",
+        "residue": "LEU",
+        "chain": "A",
+        "residue_number": "218",
+        "start": {
+          "x": 33.975,
+          "y": 45.971,
+          "z": 64.168
+        },
+        "end": {
+          "x": 36.061,
+          "y": 49.017,
+          "z": 63.612
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.77,
+        "protein_atom": "CG",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.375,
+          "y": 47.458,
+          "z": 57.641
+        },
+        "end": {
+          "x": 39.618,
+          "y": 48.916,
+          "z": 58.905
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.78,
+        "protein_atom": "CD2",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.735,
+          "y": 46.257,
+          "z": 58.236
+        },
+        "end": {
+          "x": 39.528,
+          "y": 47.204,
+          "z": 60.607
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.78,
+        "protein_atom": "CZ",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 35.213,
+          "y": 46.65,
+          "z": 60.056
+        },
+        "end": {
+          "x": 38.034,
+          "y": 49.081,
+          "z": 60.702
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.78,
+        "protein_atom": "CG1",
+        "ligand_atom": "C",
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "194",
+        "start": {
+          "x": 43.27,
+          "y": 42.717,
+          "z": 61.138
+        },
+        "end": {
+          "x": 41.644,
+          "y": 45.704,
+          "z": 59.494
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.8,
+        "protein_atom": "O",
+        "ligand_atom": "C",
+        "residue": "ASP",
+        "chain": "A",
+        "residue_number": "148",
+        "start": {
+          "x": 38.973,
+          "y": 45.57,
+          "z": 54.183
+        },
+        "end": {
+          "x": 40.858,
+          "y": 46.608,
+          "z": 57.311
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.8,
+        "protein_atom": "CB",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 37.004,
+          "y": 47.892,
+          "z": 56.345
+        },
+        "end": {
+          "x": 39.618,
+          "y": 48.916,
+          "z": 58.905
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.8,
+        "protein_atom": "CE2",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.167,
+          "y": 45.858,
+          "z": 59.438
+        },
+        "end": {
+          "x": 39.528,
+          "y": 47.204,
+          "z": 60.607
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.81,
+        "protein_atom": "CD1",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 35.412,
+          "y": 48.255,
+          "z": 58.264
+        },
+        "end": {
+          "x": 36.915,
+          "y": 49.824,
+          "z": 61.39
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.81,
+        "protein_atom": "O",
+        "ligand_atom": "O",
+        "residue": "GLY",
+        "chain": "A",
+        "residue_number": "192",
+        "start": {
+          "x": 39.748,
+          "y": 43.081,
+          "z": 60.007
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.84,
+        "protein_atom": "CG",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.375,
+          "y": 47.458,
+          "z": 57.641
+        },
+        "end": {
+          "x": 38.034,
+          "y": 49.081,
+          "z": 60.702
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.84,
+        "protein_atom": "CZ",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 35.213,
+          "y": 46.65,
+          "z": 60.056
+        },
+        "end": {
+          "x": 36.915,
+          "y": 49.824,
+          "z": 61.39
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.84,
+        "protein_atom": "CA",
+        "ligand_atom": "O",
+        "residue": "ALA",
+        "chain": "A",
+        "residue_number": "191",
+        "start": {
+          "x": 39.436,
+          "y": 41.978,
+          "z": 56.292
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.85,
+        "protein_atom": "CD2",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.735,
+          "y": 46.257,
+          "z": 58.236
+        },
+        "end": {
+          "x": 40.091,
+          "y": 47.717,
+          "z": 59.438
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.85,
+        "protein_atom": "CD2",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.735,
+          "y": 46.257,
+          "z": 58.236
+        },
+        "end": {
+          "x": 38.494,
+          "y": 47.89,
+          "z": 61.243
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.86,
+        "protein_atom": "N",
+        "ligand_atom": "O",
+        "residue": "ALA",
+        "chain": "A",
+        "residue_number": "191",
+        "start": {
+          "x": 39.006,
+          "y": 42.609,
+          "z": 55.034
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.86,
+        "protein_atom": "CA",
+        "ligand_atom": "C",
+        "residue": "PRO",
+        "chain": "A",
+        "residue_number": "193",
+        "start": {
+          "x": 38.889,
+          "y": 44.227,
+          "z": 62.38
+        },
+        "end": {
+          "x": 38.494,
+          "y": 47.89,
+          "z": 61.243
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.86,
+        "protein_atom": "CG1",
+        "ligand_atom": "C",
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "215",
+        "start": {
+          "x": 35.494,
+          "y": 51.262,
+          "z": 67.001
+        },
+        "end": {
+          "x": 36.922,
+          "y": 51.359,
+          "z": 63.421
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.9,
+        "protein_atom": "CE1",
+        "ligand_atom": "C",
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "start": {
+          "x": 36.787,
+          "y": 52.29,
+          "z": 58.865
+        },
+        "end": {
+          "x": 38.034,
+          "y": 49.081,
+          "z": 60.702
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.91,
+        "protein_atom": "OH",
+        "ligand_atom": "C",
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "start": {
+          "x": 37.345,
+          "y": 51.268,
+          "z": 56.757
+        },
+        "end": {
+          "x": 39.618,
+          "y": 48.916,
+          "z": 58.905
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.93,
+        "protein_atom": "CE2",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.167,
+          "y": 45.858,
+          "z": 59.438
+        },
+        "end": {
+          "x": 38.034,
+          "y": 49.081,
+          "z": 60.702
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.94,
+        "protein_atom": "CG",
+        "ligand_atom": "O",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.375,
+          "y": 47.458,
+          "z": 57.641
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.94,
+        "protein_atom": "N",
+        "ligand_atom": "C",
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "194",
+        "start": {
+          "x": 41.288,
+          "y": 44.436,
+          "z": 62.782
+        },
+        "end": {
+          "x": 39.528,
+          "y": 47.204,
+          "z": 60.607
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.95,
+        "protein_atom": "CB",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 37.004,
+          "y": 47.892,
+          "z": 56.345
+        },
+        "end": {
+          "x": 38.583,
+          "y": 49.603,
+          "z": 59.541
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.97,
+        "protein_atom": "CD2",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.735,
+          "y": 46.257,
+          "z": 58.236
+        },
+        "end": {
+          "x": 38.034,
+          "y": 49.081,
+          "z": 60.702
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.97,
+        "protein_atom": "CD1",
+        "ligand_atom": "C",
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "215",
+        "start": {
+          "x": 36.376,
+          "y": 52.366,
+          "z": 67.227
+        },
+        "end": {
+          "x": 36.922,
+          "y": 51.359,
+          "z": 63.421
+        }
+      },
+      {
+        "type": "other",
+        "distance": 3.98,
+        "protein_atom": "CA",
+        "ligand_atom": "O",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.71,
+          "y": 46.955,
+          "z": 55.169
+        },
+        "end": {
+          "x": 39.87,
+          "y": 45.678,
+          "z": 57.218
+        }
+      },
+      {
+        "type": "hydrophobic",
+        "distance": 3.98,
+        "protein_atom": "CD2",
+        "ligand_atom": "C",
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "start": {
+          "x": 36.735,
+          "y": 46.257,
+          "z": 58.236
+        },
+        "end": {
+          "x": 39.618,
+          "y": 48.916,
+          "z": 58.905
+        }
+      }
+    ],
+    "highlight_residues": [
+      {
+        "residue": "ALA",
+        "chain": "A",
+        "residue_number": "191",
+        "insertion_code": "",
+        "distance": 3.13
+      },
+      {
+        "residue": "ASP",
+        "chain": "A",
+        "residue_number": "148",
+        "insertion_code": "",
+        "distance": 3.17
+      },
+      {
+        "residue": "GLY",
+        "chain": "A",
+        "residue_number": "192",
+        "insertion_code": "",
+        "distance": 3.28
+      },
+      {
+        "residue": "TYR",
+        "chain": "A",
+        "residue_number": "158",
+        "insertion_code": "",
+        "distance": 3.3
+      },
+      {
+        "residue": "PHE",
+        "chain": "A",
+        "residue_number": "149",
+        "insertion_code": "",
+        "distance": 3.35
+      },
+      {
+        "residue": "MET",
+        "chain": "A",
+        "residue_number": "199",
+        "insertion_code": "",
+        "distance": 3.38
+      },
+      {
+        "residue": "PRO",
+        "chain": "A",
+        "residue_number": "193",
+        "insertion_code": "",
+        "distance": 3.52
+      },
+      {
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "21",
+        "insertion_code": "",
+        "distance": 3.53
+      },
+      {
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "194",
+        "insertion_code": "",
+        "distance": 3.54
+      },
+      {
+        "residue": "ILE",
+        "chain": "A",
+        "residue_number": "215",
+        "insertion_code": "",
+        "distance": 3.73
+      },
+      {
+        "residue": "LEU",
+        "chain": "A",
+        "residue_number": "218",
+        "insertion_code": "",
+        "distance": 3.73
+      }
+    ],
+    "protein_atom_count": 2016,
+    "ligand_atom_count": 15
+  },
+  "protein_url": "/docking-file/aa9d091950144ff3a03c9312db2a5381/protein.pdb",
+  "ligand_url": "/docking-file/aa9d091950144ff3a03c9312db2a5381/ligand_pose.pdb",
+  "created_at": "2026-12-15T09:30:35.515707"
+}

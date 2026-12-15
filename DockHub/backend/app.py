@@ -2526,7 +2526,9 @@ def molecular_docking():
 
                     "-p",
 
-                    "--allow_bad_res"
+                    "--allow_bad_res",
+
+                    "--default_altloc", "A"
 
                 ], timeout=180)
 
