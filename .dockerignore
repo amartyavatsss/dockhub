@@ -1,0 +1,4 @@
+.git
+**/__pycache__/
+DockHub/backend/venv311/
+*.py[cod]
