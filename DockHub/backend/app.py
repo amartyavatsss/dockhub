@@ -113,7 +113,7 @@ def get_bytes(url):
 
 
 
-def get_program_path(name):
+def get_program_path(name, required=True):
 
     if name == "vina":
 
@@ -155,6 +155,9 @@ def get_program_path(name):
 
             return str(candidate)
 
+    if not required:
+
+        return None
 
 
     raise RuntimeError(
@@ -918,6 +921,41 @@ def get_affinities(vina_output):
     return values
 
 
+def run_vina_with_python(receptor, ligand, box, output_path):
+
+    command = [
+        sys.executable,
+        str(BASE_DIR / "vina_runner.py"),
+        "--receptor", str(receptor),
+        "--ligand", str(ligand),
+        "--center",
+        str(box["center_x"]),
+        str(box["center_y"]),
+        str(box["center_z"]),
+        "--size",
+        str(box["size_x"]),
+        str(box["size_y"]),
+        str(box["size_z"]),
+        "--output", str(output_path)
+    ]
+
+    try:
+
+        affinities = json.loads(run_command(command, timeout=600))
+
+    except json.JSONDecodeError as error:
+
+        raise RuntimeError(
+            "AutoDock Vina returned invalid docking results."
+        ) from error
+
+    if not isinstance(affinities, list):
+
+        raise RuntimeError(
+            "AutoDock Vina returned invalid docking results."
+        )
+
+    return affinities
 
 
 
@@ -2296,7 +2334,7 @@ def molecular_docking():
 
 
 
-            vina_program = get_program_path("vina")
+            vina_program = get_program_path("vina", required=False)
 
             receptor_program = get_program_path(
 
@@ -2548,39 +2586,53 @@ def molecular_docking():
 
 
 
-                vina_output = run_command([
+                if vina_program:
 
-                    vina_program,
+                    vina_output = run_command([
 
-                    "--receptor", str(receptor_pdbqt),
+                        vina_program,
 
-                    "--ligand", str(ligand_pdbqt),
+                        "--receptor", str(receptor_pdbqt),
 
-                    "--center_x", str(box["center_x"]),
+                        "--ligand", str(ligand_pdbqt),
 
-                    "--center_y", str(box["center_y"]),
+                        "--center_x", str(box["center_x"]),
 
-                    "--center_z", str(box["center_z"]),
+                        "--center_y", str(box["center_y"]),
 
-                    "--size_x", str(box["size_x"]),
+                        "--center_z", str(box["center_z"]),
 
-                    "--size_y", str(box["size_y"]),
+                        "--size_x", str(box["size_x"]),
 
-                    "--size_z", str(box["size_z"]),
+                        "--size_y", str(box["size_y"]),
 
-                    "--exhaustiveness", "8",
+                        "--size_z", str(box["size_z"]),
 
-                    "--num_modes", "9",
+                        "--exhaustiveness", "8",
 
-                    "--energy_range", "20",
+                        "--num_modes", "9",
 
-                    "--out", str(docked_pdbqt)
+                        "--energy_range", "20",
 
-                ], timeout=600)
+                        "--out", str(docked_pdbqt)
 
+                    ], timeout=600)
 
+                    affinities = get_affinities(vina_output)
 
-                affinities = get_affinities(vina_output)
+                else:
+
+                    affinities = run_vina_with_python(
+
+                        receptor_pdbqt,
+
+                        ligand_pdbqt,
+
+                        box,
+
+                        docked_pdbqt
+
+                    )
 
 
 

@@ -19,6 +19,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && mk_prepare_ligand.py --help >/dev/null
 
 COPY DockHub/backend/app.py ./DockHub/backend/app.py
+COPY DockHub/backend/vina_runner.py ./DockHub/backend/vina_runner.py
 COPY DockHub/backend/templates ./DockHub/backend/templates
 COPY DockHub/backend/static ./DockHub/backend/static
 
